@@ -21,7 +21,11 @@ berdasarkan feedback user.
 | `scripts/upload_refs.py` | Upload `refs/` lokal → HF `bg-refs` |
 | `scripts/common.py` | Helper env + Supabase REST + HF |
 | `colab_worker/setup_comfy.py` | Instal ComfyUI + model di Colab |
-| `colab_worker/worker_generate.py` | Generate batch (ComfyUI API) + upload HF/Supabase |
+| `colab_worker/worker_generate.py` | Generate batch SDXL (ComfyUI API) + upload HF/Supabase |
+| `colab_worker/setup_kontext.py` | Setup ComfyUI + FLUX.1 Kontext dev 12B di Colab (model edit terbaik) |
+| `colab_worker/setup_flux.py` | Setup ComfyUI + FLUX.2 klein 4B GGUF (engine ringan alternatif) |
+| `colab_worker/sample_refs_flux.py` | Sample i2i dari `REFERENSI/` (prompt playbook TSB, engine kontext/klein) |
+| `colab_worker/recover_samples.py` | Pulihkan batch gagal-Supabase dari `failed_manifest.jsonl` (idempotent) |
 | `colab_worker/prompts.py` | Bank prompt per kategori/waktu |
 | `refs/<kategori>/` | Foto referensi user (lokal, gitignore) |
 

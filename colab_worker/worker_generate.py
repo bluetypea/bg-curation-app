@@ -271,11 +271,24 @@ class SupabaseAdmin:
         r = requests.post(
             f"{self.base}/rest/v1/assets",
             json=row,
-            headers=self._headers({"Content-Type": "application/json"}),
+            headers=self._headers({
+                "Content-Type": "application/json",
+                # Tanpa Prefer ini PostgREST membalas body KOSONG (201) —
+                # .json() akan crash "Expecting value: line 1 column 1".
+                "Prefer": "return=representation",
+            }),
             timeout=60,
         )
         r.raise_for_status()
-        return r.json()
+        text = r.text.strip()
+        if not text:
+            return None
+        try:
+            return r.json()
+        except Exception:
+            # RequestsJSONDecodeError (simplejson) tidak selalu subclass ValueError;
+            # respons non-JSON dari gateway: insert sudah sukses bila status 2xx.
+            return None
 
 
 # ----------------------------------------------------------------------
@@ -356,6 +369,8 @@ class BatchUploader(threading.Thread):
                   flush=True)
             shutil.rmtree(staging, ignore_errors=True)
         except Exception as exc:  # guardrail: jangan hilangkan batch
+            import traceback
+            traceback.print_exc()
             self.failed_count += len(batch)
             manifest = self.workdir / "failed_manifest.jsonl"
             self.workdir.mkdir(parents=True, exist_ok=True)
