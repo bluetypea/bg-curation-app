@@ -1,0 +1,5 @@
+# Dependensi untuk scripts/ (lokal + Colab/GitHub Actions) dan colab_worker/.
+# Supabase diakses lewat REST API (requests) — tidak perlu supabase-py.
+requests>=2.32
+Pillow>=10.4
+huggingface_hub>=0.24

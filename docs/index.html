@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>BGbank — Kurasi Background Indonesia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">BG</span>
+      <div>
+        <strong>BGbank</strong>
+        <small>Kurasi background Indonesia 4K</small>
+      </div>
+    </div>
+    <div id="user-box" class="user-box hidden">
+      <span id="user-email" class="user-email"></span>
+      <button id="btn-logout" type="button" class="btn btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <div id="setup-warning" class="setup-warning hidden" role="alert">
+    <strong>Config belum diisi.</strong>
+    Buka <code>docs/config.js</code>, salin isinya dari
+    <code>docs/config.example.js</code>, lalu isi
+    <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> dari
+    Supabase Dashboard → Settings → API.
+  </div>
+
+  <!-- ============ LOGIN ============ -->
+  <main id="view-login" class="login-wrap hidden">
+    <form id="form-login" class="login-card">
+      <h1>Login Kurasi</h1>
+      <p class="muted">Masuk dengan akun admin Supabase Anda untuk me-review draft background.</p>
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" required autocomplete="email" placeholder="nama@email.com" />
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+      <p id="login-error" class="error hidden"></p>
+      <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+    </form>
+  </main>
+
+  <!-- ============ APLIKASI KURASI ============ -->
+  <main id="view-app" class="hidden">
+    <section class="stats" aria-label="Ringkasan status">
+      <div class="stat"><span class="stat-label">Draft</span><strong id="count-draft">–</strong></div>
+      <div class="stat is-approved"><span class="stat-label">Approved</span><strong id="count-approved">–</strong></div>
+      <div class="stat is-rejected"><span class="stat-label">Rejected</span><strong id="count-rejected">–</strong></div>
+      <div class="stat is-promoted"><span class="stat-label">Promoted</span><strong id="count-promoted">–</strong></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter galeri">
+      <label>Status
+        <select id="filter-status">
+          <option value="">Semua status</option>
+          <option value="draft" selected>Draft</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="promoted">Promoted</option>
+        </select>
+      </label>
+      <label>Batch
+        <select id="filter-batch"><option value="">Semua batch</option></select>
+      </label>
+      <label>Kategori
+        <select id="filter-category"><option value="">Semua kategori</option></select>
+      </label>
+      <button id="btn-refresh" type="button" class="btn">↻ Refresh</button>
+      <span id="grid-meta" class="muted"></span>
+    </section>
+
+    <p id="grid-error" class="error hidden"></p>
+    <p id="grid-empty" class="muted hidden">Tidak ada gambar untuk filter ini. Jalankan batch generate baru dari Colab, atau ubah filter.</p>
+
+    <section id="grid" class="grid" aria-label="Galeri thumbnail"></section>
+
+    <nav class="pagination" aria-label="Halaman galeri">
+      <button id="btn-prev-page" type="button" class="btn">← Sebelumnya</button>
+      <span id="page-info" class="muted">Halaman 1</span>
+      <button id="btn-next-page" type="button" class="btn">Berikutnya →</button>
+    </nav>
+
+    <footer class="hint">
+      Shortcut: <kbd>A</kbd> approve · <kbd>R</kbd> reject · <kbd>1</kbd>–<kbd>5</kbd> rating ·
+      <kbd>←</kbd><kbd>→</kbd> navigasi · <kbd>Esc</kbd> tutup.
+      Notes tersimpan otomatis saat pindah gambar.
+    </footer>
+  </main>
+
+  <!-- ============ MODAL DETAIL ============ -->
+  <div id="modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Detail gambar">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modal-title">Detail</strong>
+        <span id="modal-counter" class="muted"></span>
+        <span id="modal-save-state" class="save-state"></span>
+        <button id="btn-modal-close" type="button" class="btn btn-ghost" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" alt="Thumbnail 480px gambar terpilih" />
+        <div class="modal-side">
+          <dl class="meta">
+            <div><dt>Status</dt><dd id="m-status">–</dd></div>
+            <div><dt>Kategori</dt><dd id="m-category">–</dd></div>
+            <div><dt>Batch</dt><dd id="m-batch">–</dd></div>
+            <div><dt>Seed</dt><dd id="m-seed">–</dd></div>
+            <div><dt>Model</dt><dd id="m-model">–</dd></div>
+            <div><dt>Referensi</dt><dd id="m-ref">–</dd></div>
+            <div><dt>Dibuat</dt><dd id="m-created">–</dd></div>
+          </dl>
+          <details>
+            <summary>Prompt</summary>
+            <p id="m-prompt" class="prompt-box"></p>
+          </details>
+          <details id="m-neg-wrap">
+            <summary>Negative prompt</summary>
+            <p id="m-negative" class="prompt-box"></p>
+          </details>
+
+          <div class="rating-row" role="group" aria-label="Rating 1 sampai 5">
+            <span>Rating:</span>
+            <div id="rating-buttons"></div>
+          </div>
+
+          <label class="notes-label" for="m-notes">Notes untuk agent</label>
+          <textarea id="m-notes" rows="4" placeholder="Contoh: atap terlalu rapi, kurangi orang, cahaya sore bagus, gang terlalu sempit…"></textarea>
+
+          <div class="modal-actions">
+            <button id="btn-reject" type="button" class="btn btn-danger">R — Reject</button>
+            <button id="btn-approve" type="button" class="btn btn-primary">A — Approve</button>
+          </div>
+          <div class="modal-nav">
+            <button id="btn-modal-prev" type="button" class="btn">← Sebelumnya</button>
+            <button id="btn-modal-next" type="button" class="btn">Berikutnya →</button>
+          </div>
+          <p id="modal-error" class="error hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# ===== Rahasia: JANGAN PERNAH commit =====
+.env
+.env.local
+*.env.local
+
+# ===== Foto referensi lokal user (upload ke HF bg-refs, jangan commit) =====
+refs/*
+!refs/.gitkeep
+!refs/*.md
+!refs/*/
+refs/*/*
+!refs/*/.gitkeep
+!refs/*/*.md
+
+# ===== Output lokal (4K TIDAK disimpan di PC lokal — hanya di Colab/HF) =====
+output/
+colab_worker/output/
+colab_worker/staging/
+*.manifest.jsonl
+failed_manifest.jsonl
+
+# ===== Hasil read_feedback (berisi notes kurasi — lokal saja) =====
+scripts/feedback_latest.json
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ===== Lainnya =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
