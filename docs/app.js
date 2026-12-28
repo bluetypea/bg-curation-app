@@ -237,6 +237,32 @@
     });
   }
 
+  // Kurasi cepat langsung dari grid (tanpa buka modal). Klik tombol yang
+  // sama lagi untuk mengembalikan status ke draft (undo).
+  function quickSetStatus(item, status) {
+    var prev = item.row.status;
+    var next = prev === status ? "draft" : status;
+    item.row.status = next;
+    renderGrid();
+    loadCounts();
+    client
+      .from("assets")
+      .update({ status: next })
+      .eq("id", item.row.id)
+      .select()
+      .then(function (res) {
+        if (res.error) {
+          item.row.status = prev;
+          renderGrid();
+          loadCounts();
+          showError($("grid-error"), "Gagal mengubah status: " + res.error.message);
+        } else if (res.data && res.data[0]) {
+          item.row = res.data[0];
+          renderGrid();
+        }
+      });
+  }
+
   function renderGrid() {
     var grid = $("grid");
     grid.innerHTML = "";
@@ -244,9 +270,14 @@
 
     state.items.forEach(function (item, idx) {
       var r = item.row;
-      var card = document.createElement("button");
-      card.type = "button";
+      var card = document.createElement("div");
       card.className = "card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", "Buka detail " + fileNameOf(r.hf_draft_path || r.thumb_path));
+      var notesPreview = r.notes
+        ? '<span class="card-note">“' + escapeHtml(String(r.notes).slice(0, 120)) + '”</span>'
+        : "";
       card.innerHTML =
         (item.signedUrl
           ? '<img loading="lazy" alt="" src="' + escapeHtml(item.signedUrl) + '">'
@@ -258,8 +289,35 @@
           "</span>" +
           '<span class="card-name">' + escapeHtml(r.category) + " · " + escapeHtml(fileNameOf(r.hf_draft_path || r.thumb_path)) + "</span>" +
           '<span class="card-name">' + escapeHtml(r.batch_name || "") + "</span>" +
+          notesPreview +
+          '<span class="card-actions">' +
+            '<button type="button" class="btn btn-danger btn-sm quick-reject' +
+              (r.status === "rejected" ? " is-active-reject" : "") + '">Reject</button>' +
+            '<button type="button" class="btn btn-primary btn-sm quick-approve' +
+              (r.status === "approved" ? " is-active-approve" : "") + '">Approve</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm quick-notes">' +
+              (r.notes ? "Komentar ●" : "Komentar") + "</button>" +
+          "</span>" +
         "</span>";
       card.addEventListener("click", function () { openModal(idx); });
+      card.addEventListener("keydown", function (ev) {
+        if (ev.target === card && (ev.key === "Enter" || ev.key === " ")) {
+          ev.preventDefault();
+          openModal(idx);
+        }
+      });
+      card.querySelector(".quick-reject").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        quickSetStatus(item, "rejected");
+      });
+      card.querySelector(".quick-approve").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        quickSetStatus(item, "approved");
+      });
+      card.querySelector(".quick-notes").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        openModal(idx); // openModal langsung fokus ke kotak komentar
+      });
       grid.appendChild(card);
     });
 

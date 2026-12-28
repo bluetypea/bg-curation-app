@@ -264,6 +264,22 @@ textarea { resize: vertical; }
 .modal-actions .btn { flex: 1; padding: 0.6rem; }
 .modal-actions .btn.is-active-approve { box-shadow: 0 0 0 2px var(--green); }
 .modal-actions .btn.is-active-reject { box-shadow: 0 0 0 2px var(--red); }
+.btn.is-active-approve { box-shadow: 0 0 0 2px var(--green); }
+.btn.is-active-reject { box-shadow: 0 0 0 2px var(--red); }
+
+/* ---------- aksi cepat di kartu grid ---------- */
+.card-actions { display: flex; gap: 0.45rem; margin-top: 0.35rem; }
+.btn-sm { flex: 1; padding: 0.34rem 0.5rem; font-size: 0.8rem; }
+.card-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .modal-nav { display: flex; gap: 0.6rem; }
 .modal-nav .btn { flex: 1; }
 

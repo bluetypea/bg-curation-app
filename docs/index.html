@@ -85,9 +85,11 @@
     </nav>
 
     <footer class="hint">
-      Shortcut: <kbd>A</kbd> approve · <kbd>R</kbd> reject · <kbd>1</kbd>–<kbd>5</kbd> rating ·
+      Di grid ada tombol <strong>Reject</strong>/<strong>Approve</strong> langsung di setiap kartu
+      (klik lagi untuk membatalkan) dan tombol <strong>Komentar</strong> untuk menulis catatan.
+      Shortcut modal: <kbd>A</kbd> approve · <kbd>R</kbd> reject · <kbd>1</kbd>–<kbd>5</kbd> rating ·
       <kbd>←</kbd><kbd>→</kbd> navigasi · <kbd>Esc</kbd> tutup.
-      Notes tersimpan otomatis saat pindah gambar.
+      Komentar tersimpan otomatis saat pindah gambar.
     </footer>
   </main>
 
@@ -126,8 +128,8 @@
             <div id="rating-buttons"></div>
           </div>
 
-          <label class="notes-label" for="m-notes">Notes untuk agent</label>
-          <textarea id="m-notes" rows="4" placeholder="Contoh: atap terlalu rapi, kurangi orang, cahaya sore bagus, gang terlalu sempit…"></textarea>
+          <label class="notes-label" for="m-notes">Komentar untuk agent (pelajaran prompt)</label>
+          <textarea id="m-notes" rows="4" placeholder="Contoh: terlalu mirip referensi, view jangan diagonal, pagar jangan menutupi pintu, terlalu gelap, warna terlalu pucat…"></textarea>
 
           <div class="modal-actions">
             <button id="btn-reject" type="button" class="btn btn-danger">R — Reject</button>
