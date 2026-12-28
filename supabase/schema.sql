@@ -71,6 +71,11 @@ to authenticated
 using (true)
 with check (true);
 
+-- Hak akses tabel: WAJIB di proyek Supabase baru (tabel di schema public
+-- tidak otomatis ter-grant ke role API; tanpa ini PostgREST membalas
+-- 403 / permission denied untuk service_role maupun authenticated).
+grant select, insert, update, delete on public.assets to service_role, authenticated;
+
 -- ---------------------------------------------------------------------
 -- 3) Storage bucket privat `thumbnails` (480px WebP ~25 KB per gambar)
 -- ---------------------------------------------------------------------
