@@ -342,7 +342,10 @@ class BatchUploader(threading.Thread):
             categories = {}
             for job in batch:
                 row = job["row"]
-                dest = staging / row["hf_draft_path"]
+                # Staging harus langsung berisi file di folder kategori:
+                # path_in_repo di upload_folder menambahkan <category>/<batch>,
+                # jadi dest cukup staging/<category>/<filename> agar tidak dobel.
+                dest = staging / row["category"] / Path(row["hf_draft_path"]).name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(job["file_4k"], dest)
                 categories.setdefault(row["category"], []).append(job)
