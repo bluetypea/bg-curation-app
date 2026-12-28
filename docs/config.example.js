@@ -1,6 +1,7 @@
 // Salin file ini menjadi config.js  (cp config.example.js config.js)
-// lalu isi dengan Project URL + anon key dari Supabase:
-//   Supabase Dashboard → Settings → API → Project URL / Project API keys (anon public)
+// lalu isi dengan Project URL + kunci publishable/anon dari Supabase:
+//   Supabase Dashboard → Settings → API Keys → Publishable key (sb_publishable_...)
+//   Project URL: Settings → General, atau dari URL browser project/<ref>/...
 //
 // KEAMANAN: anon key memang boleh tampil di frontend GitHub Pages karena
 // akses data dilindungi Row Level Security (hanya user login/terautentikasi).

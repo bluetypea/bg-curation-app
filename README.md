@@ -31,8 +31,11 @@ refs/ (foto Anda) → ComfyUI Colab (ControlNet Depth / T2I + upscale 4K)
    (akun admin web kurasi Anda).
 3. **SQL Editor → New query**: buka [`supabase/schema.sql`](supabase/schema.sql),
    jalankan seluruh isinya (tabel `assets`, RLS, bucket privat `thumbnails`).
-4. Catat dari **Settings → API**: `Project URL`, `anon public` key,
-   dan `service_role` key.
+4. Catat dari **Settings → API Keys** (dashboard baru):
+   `Project URL` (juga terlihat di Settings → General / URL browser
+   `project/<ref>/...`), **publishable key** (`sb_publishable_...`,
+   pengganti anon key), dan **secret key** (`sb_secret_...`, pengganti
+   service_role — hanya untuk server/.env, JANGAN ke frontend).
 
 ### 3. GitHub Pages
 
