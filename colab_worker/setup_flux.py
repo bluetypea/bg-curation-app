@@ -102,7 +102,7 @@ def main():
     ap.add_argument("--skip-download", action="store_true")
     ap.add_argument("--no-server", action="store_true",
                     help="Jangan jalankan server ComfyUI setelah setup.")
-    args = ap.parse_args()
+    args, _unknown = ap.parse_known_args()  # toleran arg kernel colab exec (-f kernel.json)
 
     comfy_dir = Path(args.comfy_dir)
     git_clone_or_update(COMFY_REPO, comfy_dir)
