@@ -25,6 +25,7 @@ berdasarkan feedback user.
 | `colab_worker/setup_kontext.py` | Setup ComfyUI + FLUX.1 Kontext dev 12B di Colab (model edit terbaik) |
 | `colab_worker/setup_flux.py` | Setup ComfyUI + FLUX.2 klein 4B GGUF (engine ringan alternatif) |
 | `colab_worker/sample_refs_flux.py` | Sample i2i dari `REFERENSI/` (prompt playbook TSB, engine kontext/klein) |
+| `colab_worker/sample_variations.py` | Variasi SIANG baru dari gaya `REFERENSI/` (komposisi baru, bukan pixel-identical) |
 | `colab_worker/recover_samples.py` | Pulihkan batch gagal-Supabase dari `failed_manifest.jsonl` (idempotent) |
 | `colab_worker/prompts.py` | Bank prompt per kategori/waktu |
 | `refs/<kategori>/` | Foto referensi user (lokal, gitignore) |
