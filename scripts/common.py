@@ -155,11 +155,23 @@ class SupabaseRest:
         except (ValueError, IndexError):
             return 0
 
+    @staticmethod
+    def _json_or_none(resp):
+        # PostgREST/gateway kadang membalas body kosong untuk 2xx —
+        # jangan crash hanya karena parsing respons.
+        text = resp.text.strip()
+        if not text:
+            return None
+        try:
+            return resp.json()
+        except Exception:
+            return None
+
     def insert(self, table, row):
         s = self._session()
         r = s.post(f"{self.base_url}/rest/v1/{table}", json=row, timeout=60)
         r.raise_for_status()
-        data = r.json()
+        data = self._json_or_none(r)
         return data[0] if isinstance(data, list) and data else data
 
     def update(self, table, row_id, patch):
@@ -171,7 +183,7 @@ class SupabaseRest:
             timeout=60,
         )
         r.raise_for_status()
-        data = r.json()
+        data = self._json_or_none(r)
         return data[0] if isinstance(data, list) and data else data
 
     def delete_where(self, table, query):

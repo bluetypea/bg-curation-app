@@ -302,8 +302,8 @@ def main():
                 "category": job["category"],
                 "status": "draft",
                 "rating": None,
-                "notes": (f"Variasi {job['variant'].upper()} front-facing TANPA pagar dari gaya "
-                          f"REFERENSI {job['anchor']} — pintu harus terlihat jelas tidak terhalang."),
+                # notes khusus komentar USER — script tidak boleh mengisinya.
+                "notes": None,
                 "prompt": job["prompt"],
                 "negative_prompt": None,
                 "seed": job["seed"],

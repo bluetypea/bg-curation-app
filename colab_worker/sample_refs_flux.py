@@ -428,8 +428,8 @@ def main():
                 "category": job["category"],
                 "status": "draft",
                 "rating": None,
-                "notes": (f"Sample {args.engine} i2i dari REFERENSI {job['file']} "
-                          f"— template {job['template']} (playbook TSB)."),
+                # notes khusus komentar USER — script tidak boleh mengisinya.
+                "notes": None,
                 "prompt": job["prompt"],
                 "negative_prompt": None,
                 "seed": job["seed"],
