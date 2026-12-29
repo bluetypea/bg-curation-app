@@ -22,6 +22,11 @@ failed_manifest.jsonl
 # ===== Hasil read_feedback (berisi notes kurasi — lokal saja) =====
 scripts/feedback_latest.json
 
+# ===== Session keeper (log/pid/stop lokal) =====
+scripts/session_keeper.log
+scripts/session_keeper.pid
+scripts/session_keeper.stop
+
 # ===== Python =====
 __pycache__/
 *.py[cod]
