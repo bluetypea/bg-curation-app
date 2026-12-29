@@ -169,6 +169,15 @@ Komentar lisan di chat (sama mengikatnya):
     malam, dan kepatuhan aturan user). Beberapa batch terlanjur dilaporkan
     sebelum inspeksi cukup — jangan ulangi.
 
+16. **DDL constraint harus dipilih berdasarkan NAMA, bukan urutan baris.**
+    Script pertama memilih `rows[0]` dari pg_constraint yang ternyata
+    constraint *rating*; akibatnya constraint rating ter-drop dan
+    constraint status lama (tanpa 'ragu') tetap ada → update status
+    'ragu' balas 400. Perbaikan terbukti: query terurut nama, drop
+    `assets_status_check` lama, rename yang berisi definisi status,
+    lalu pulihkan `assets_rating_check` ((rating>=1) AND (rating<=5)).
+    Wajib verifikasi definisi SEMUA constraint setelah ALTER.
+
 ## 6. Resep yang terbukti berhasil (jalur Colab — WSL GeminiAgent)
 
 Sumber operasional: `F:\COLAB_GOOGLE\README_COLAB_WSL_AGENT.md`.
