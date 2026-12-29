@@ -189,6 +189,7 @@ textarea { resize: vertical; }
 .badge[data-status="approved"] { border-color: var(--green); color: var(--green); }
 .badge[data-status="rejected"] { border-color: var(--red); color: var(--red); }
 .badge[data-status="promoted"] { border-color: var(--violet); color: var(--violet); }
+.badge[data-status="ragu"] { border-color: var(--amber); color: var(--amber); border-style: dashed; }
 
 .pagination {
   display: flex;
@@ -266,6 +267,29 @@ textarea { resize: vertical; }
 .modal-actions .btn.is-active-reject { box-shadow: 0 0 0 2px var(--red); }
 .btn.is-active-approve { box-shadow: 0 0 0 2px var(--green); }
 .btn.is-active-reject { box-shadow: 0 0 0 2px var(--red); }
+.btn.is-active-ragu { box-shadow: 0 0 0 2px var(--amber); }
+
+/* ---------- tab Meragukan/Layak ---------- */
+.tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.tab {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+.tab:hover { border-color: var(--accent); color: var(--text); }
+.tab.active { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+.tab[data-status="ragu"].active { background: #6b4d16; border-color: var(--amber); }
+.tab-count {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.8rem;
+  margin-left: 0.35rem;
+}
 
 /* ---------- aksi cepat di kartu grid ---------- */
 .card-actions { display: flex; gap: 0.45rem; margin-top: 0.35rem; }

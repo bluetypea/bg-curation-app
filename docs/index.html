@@ -53,11 +53,19 @@
       <div class="stat is-promoted"><span class="stat-label">Promoted</span><strong id="count-promoted">–</strong></div>
     </section>
 
+    <nav class="tabs" id="status-tabs" aria-label="Tab kurasi">
+      <button type="button" class="tab" data-status="draft">Layak Dicek <span class="tab-count" id="tab-count-draft">–</span></button>
+      <button type="button" class="tab" data-status="ragu">Meragukan <span class="tab-count" id="tab-count-ragu">–</span></button>
+      <button type="button" class="tab" data-status="approved">Disetujui <span class="tab-count" id="tab-count-approved">–</span></button>
+      <button type="button" class="tab" data-status="">Semua</button>
+    </nav>
+
     <section class="toolbar" aria-label="Filter galeri">
       <label>Status
         <select id="filter-status">
           <option value="">Semua status</option>
-          <option value="draft" selected>Draft</option>
+          <option value="draft" selected>Layak (draft)</option>
+          <option value="ragu">Meragukan</option>
           <option value="approved">Approved</option>
           <option value="rejected">Rejected</option>
           <option value="promoted">Promoted</option>
@@ -133,6 +141,7 @@
 
           <div class="modal-actions">
             <button id="btn-reject" type="button" class="btn btn-danger">R — Reject</button>
+            <button id="btn-ragu" type="button" class="btn">Ragukan</button>
             <button id="btn-approve" type="button" class="btn btn-primary">A — Approve</button>
           </div>
           <div class="modal-nav">

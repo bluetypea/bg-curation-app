@@ -134,17 +134,38 @@
 
   // ---------- dashboard counts ----------
   function loadCounts() {
-    var statuses = ["draft", "approved", "rejected", "promoted"];
+    var statuses = ["draft", "ragu", "approved", "rejected", "promoted"];
     return Promise.all(statuses.map(function (status) {
       return client
         .from("assets")
         .select("id", { count: "exact", head: true })
         .eq("status", status)
         .then(function (res) {
-          $("count-" + status).textContent = res.error ? "?" : String(res.count || 0);
+          var text = res.error ? "?" : String(res.count || 0);
+          var card = $("count-" + status);
+          if (card) card.textContent = text;
+          var tabCount = $("tab-count-" + status);
+          if (tabCount) tabCount.textContent = text;
         });
     }));
   }
+
+  // ---------- tab Layak / Meragukan / Disetujui / Semua ----------
+  function syncTabs() {
+    var current = $("filter-status").value;
+    document.querySelectorAll("#status-tabs .tab").forEach(function (tab) {
+      tab.classList.toggle("active", tab.getAttribute("data-status") === current);
+    });
+  }
+
+  document.querySelectorAll("#status-tabs .tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      $("filter-status").value = tab.getAttribute("data-status");
+      syncTabs();
+      state.page = 1;
+      loadPage();
+    });
+  });
 
   // ---------- opsi filter (batch & kategori dari data) ----------
   function loadFilterOptions() {
@@ -293,6 +314,8 @@
           '<span class="card-actions">' +
             '<button type="button" class="btn btn-danger btn-sm quick-reject' +
               (r.status === "rejected" ? " is-active-reject" : "") + '">Reject</button>' +
+            '<button type="button" class="btn btn-sm quick-ragu' +
+              (r.status === "ragu" ? " is-active-ragu" : "") + '">Ragu</button>' +
             '<button type="button" class="btn btn-primary btn-sm quick-approve' +
               (r.status === "approved" ? " is-active-approve" : "") + '">Approve</button>' +
             '<button type="button" class="btn btn-ghost btn-sm quick-notes">' +
@@ -309,6 +332,10 @@
       card.querySelector(".quick-reject").addEventListener("click", function (ev) {
         ev.stopPropagation();
         quickSetStatus(item, "rejected");
+      });
+      card.querySelector(".quick-ragu").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        quickSetStatus(item, "ragu");
       });
       card.querySelector(".quick-approve").addEventListener("click", function (ev) {
         ev.stopPropagation();
@@ -341,6 +368,7 @@
 
   ["filter-status", "filter-batch", "filter-category"].forEach(function (id) {
     $(id).addEventListener("change", function () {
+      syncTabs();
       state.page = 1;
       loadPage();
     });
@@ -405,6 +433,7 @@
 
     $("btn-approve").className = "btn btn-primary" + (r.status === "approved" ? " is-active-approve" : "");
     $("btn-reject").className = "btn btn-danger" + (r.status === "rejected" ? " is-active-reject" : "");
+    $("btn-ragu").className = "btn" + (r.status === "ragu" ? " is-active-ragu" : "");
     $("btn-modal-prev").disabled = state.modalIndex <= 0;
     $("btn-modal-next").disabled = state.modalIndex >= state.items.length - 1;
   }
@@ -501,6 +530,11 @@
     patchCurrent({ status: "rejected" }, function () { goNext(); });
   }
 
+  $("btn-ragu").addEventListener("click", function () {
+    var item = currentItem();
+    if (!item) return;
+    patchCurrent({ status: item.row.status === "ragu" ? "draft" : "ragu" });
+  });
   $("btn-approve").addEventListener("click", approveAndAdvance);
   $("btn-reject").addEventListener("click", rejectAndAdvance);
 
