@@ -14,6 +14,7 @@ berdasarkan feedback user.
 | Path | Isi |
 |---|---|
 | `prd.md` | PRD asli (sumber kebenaran persyaratan) |
+| `LESSONS.md` | Kesalahan agent, solusi terbukti, komentar user, kaidah prompt final — WAJIB dibaca sebelum generate |
 | `docs/` | Web kurasi statis GitHub Pages (`index.html`, `app.js`, `style.css`, `config.js`) |
 | `supabase/schema.sql` | SQL tabel `assets`, RLS, bucket `thumbnails` |
 | `scripts/read_feedback.py` | Ringkasan feedback untuk agent (approved rating≥4, notes, kategori ditolak) |

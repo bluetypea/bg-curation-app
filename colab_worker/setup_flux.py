@@ -37,6 +37,9 @@ MODELS = [
      "models/text_encoders", "qwen_3_4b.safetensors"),
     ("Comfy-Org/flux2-dev", "split_files/vae/flux2-vae.safetensors",
      "models/vae", "flux2-vae.safetensors"),
+    # Upscaler untuk deliverable 4K yang tajam (bukan Lanczos polos):
+    ("schwgHao/RealESRGAN_x4plus", "RealESRGAN_x4plus.pth",
+     "models/upscale_models", "RealESRGAN_x4plus.pth"),
 ]
 
 
