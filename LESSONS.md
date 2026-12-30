@@ -408,3 +408,41 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   tanpa setup ulang), v5 seed 2200000 56/56, v4_more3 wave1-2 seed
   5300000 48/48, sesi dibiarkan hidup lagi di akhir.
 - Total Supabase sesudah QC: draft 561, ragu 34, approved 32, rejected 28.
+
+## 13. Pano-drama (96) + prop harian (100) 30 Des 2026
+
+- **Pano-drama** (`pano_drama_20261230_101427`, driver baru
+  `sample_pano_drama.py`, 96 strip memanjang 2.5:1 bangunan drama):
+  QC visual agent **92 draft, 4 ragu** — #3 gang jeruman perspektif
+  menyusuri lorong (vertikal), #54 sungai kota & #59 taman berundak
+  vista simetris ke titik lenyap, #80 lahan kosong pasar didominasi
+  dinding kosong. Sisanya strip samping horizontal yang utuh.
+- **Feedback user terbaru atas round-3 (WAJIB untuk batch normal
+  berikutnya, belum dipatch):** koridor perspektif-menyusuri-lorong
+  DITOLAK (*"jangan buat vertikal begini, harus horizontal"*) → koridor
+  kembali frontal horizontal dengan deretan pintu berjarak lega
+  (bukan rapat, bukan menyusuri lorong). Kamar: *"pintu anomali, jika
+  menunjukkan pintu maka tidak boleh ada yang menghalangi, lebih
+  baik tanpa pintu"* → spec kamar berikutnya: daun pintu utuh jelas
+  tanpa halangan apa pun, atau kamar tanpa daun pintu terlihat.
+- **Prop harian** (`props_daily_20261230_122935`, driver baru
+  `sample_props_daily.py`, kategori `prop_harian`): 100 prop harian
+  mengikuti katalog `/PROPS` TSB_SEQUENCER (KB_05 + UniversalPropFormula:
+  anti-over-prop aksi on-screen, kelas harian, alas rata satu baseline,
+  tas satu jinjingan atas tengah, ransel 3/4 panel punggung, kursi
+  armless, meja kaki lurus). **Instruksi user eksplisit: TANPA
+  penghilangan background dulu — fokus generate putih saja** (helper
+  cutout di driver dormant; bug read-only `np.asarray` sempat tertangkap
+  tes sebelum akhirnya fitur dibatalkan). QC agent: **94 lolos, 6 ragu**
+  (#8 congklak & #24 mie goreng jadi poster tegak, #26 sate jadi sofa,
+  #70 penggaris mungil tak terbaca, #74 sofa 1-seat armless gagal jadi
+  bersandaran tangan 2-seater, #89 helm tembus pandang). 3 dari 94
+  sudah dikurasi user langsung (1 approved, 2 rejected) → draft batch
+  tersisa 91.
+- **Operasional:** exec `colab exec` ke sesi berumur intermiten timeout
+  (ping kadang pulih setelah retry). Pola aman: wrapped-exec dengan
+  timeout+kill untuk launch/zip/test, verifikasi launch lewat log HTTP
+  `colab download` (jangan dobel-launch), satu shell QC zip yang
+  menggantung diganti wrapped-exec baru (berhasil). Sesi `bgbank_v2`
+  tetap dibiarkan hidup.
+- Total Supabase sesudah QC: draft 734, ragu 44, approved 40, rejected 33.
