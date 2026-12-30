@@ -347,3 +347,28 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   view-nya" teratasi. Metrik luminance 104 thumbnail: rentang 127–240,
   nol flag crushed/blown.
 - Total Supabase sesudah QC: draft 379, ragu 16, approved 32, rejected 20.
+
+## 11. Batch round-2 30 Des 2026 (`v5_flat_20261230_034106` + `v4_more2_20261230`, 104 aset)
+
+- Resep sama persis dengan §10, seed baru (v5 seed-base 1250000; v4_more2
+  wave 1–2 seed-base 4200000). Sesi `bgbank_v2` yang dibiarkan hidup dari
+  batch sebelumnya sudah di-prune Colab — dibuat sesi T4-HM baru dengan
+  nama sama, setup ulang 84s, batch jalan 56/56 + 48/48, sesi kembali
+  dibiarkan hidup di akhir.
+- QC visual 104 thumbnail: **92 draft lolos, 12 ke `ragu`** (v5: 3, v4: 9).
+  Metrik luminance 121–240, nol flag.
+- **Pola gagal persisten antar-seed (perbaiki spec prompt-nya di round
+  berikutnya, jangan harap seed menolong):**
+  - `koridor_kos` v4 ber-anchor TERAS: 3/4 gagal lagi (hanya #39 selasar
+    3-pintu yang lolos, dua round berturut-turut).
+  - Spec warung kopi kampung (v5 w4) & warung v4 sore: pagar panjang
+    menutupi stall — 2 gambar/round ke ragu.
+  - Spec `halaman_belakang` kedua (v5 w4): selalu muncul pintu samping.
+  - Prop kursi tamu kantor_04: selalu bersandaran tangan (klausa armless
+    kalah oleh bentuk kursi tamu klasik).
+  - Spec teras v4 w1_008: selalu menjadi ruang kosong interior.
+  - Kejadian acak per-seed: dua pintu (ruang tamu, perumahan, kamar),
+    warung diagonal curam.
+- Total Supabase sesudah QC: draft 471, ragu 28, approved 32, rejected 20.
+  Saran round-3: patch kelima spec di atas atau potong kategorinya,
+  baru generate massal lagi.
