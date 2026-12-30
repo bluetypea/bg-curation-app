@@ -297,3 +297,53 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   BGbank) — file aslinya tidak disentuh. Bila ada keraguan soal graf/
   parameter, baca ulang file lokalnya apa adanya; jangan "memperbaiki"
   file lokalnya. Perubahan hanya boleh hidup di kode BGbank.
+
+## 9. Pembaruan v2–v4 (29 Des 2026): Root Cause Lambat T4, Fix Bug Klon, & Feedback `v3_preview`
+
+> Panduan operasional lengkap & kaidah prompt siap serah terima antar-agent: lihat **`PLAYBOOK_PROMPT_DAN_PIPELINE_V4.md`**.
+
+- **Akar lambat T4 terpecahkan secara empiris (`bgbank_v2`, T4 High-RAM `2.17 CU/hr`):**
+  - Encoder lama `qwen_3_4b.safetensors` (`8.04 GB`) → diganti **`qwen_3_4b_fp4_flux2.safetensors`** (`3.58 GiB`, `full load: True`).
+  - Upscaler lama `RealESRGAN_x4plus.pth` (`33.4 MB`, `4×` `5120×2880` di dalam loop ComfyUI) → diganti **`realesr-animevideov3.pth`** (`2.4 MB`, SRVGGNetCompact) **di luar loop ComfyUI** (`POST /free` lalu batch `spandrel` `fp16`).
+  - Flag wajib T4 (`sm_75`): `--highvram --fp16-vae --fp16-unet` → total model `7.88 GB` muat 100% di VRAM, **0 offload**.
+  - **Hasil ukur nyata:** normal `1280×720` **`15.4–15.9s`** + upscale 4K **`0.57–0.59s`**; panorama `wf01` `1920×768` (`anchor=0.45 MP`) **`21.7–21.9s`** + upscale **`0.92–0.94s`** (2× lebih cepat dari `wf02` `44.6s`!).
+- **Bug `sample_mass.py` lama (penyebab hasil klon):** rumus `WALL_COLORS[(v*2)%6]` & `FEATURES[v%4]` mengunci semua eksterior ke 3 klon rumah; `build_prompt` memaksa `pos_ronda`/`jalan_gang` jadi `"Indonesian house front"`; kamar putih steril; ruang tamu menaruh blok hitam TV di foreground. Semua diperbaiki di `sample_v3.py` & `sample_v4_mass.py`.
+- **Bug 2-pintu di `FLUX.2 klein` (`CFG=1.0`):** mengulang kata `"NO double door / NO second door"` di prompt positif justru memancing pintu kedua → ganti dengan deskripsi positif afirmatif.
+- **Feedback verbatim user pada `v3_preview_20261229_085459` (`16/22` langsung `approved`, `0 rejected`):**
+  1. `ruang_tamu` (#7): *"harusnya tidak ada lampu samping sofa, ini bagus sebenarnya"* → hapus *floor lamp* samping sofa.
+  2. `kamar` (#13): *"lampu di meja sepertinya tidak perlu, karena di indonesia nyaris tidak ada orang biasa begini."* → hapus *bedside/table lamp*.
+  3. `kantor` (#16): *"perlu cetak tanpa meja, dan meja kantor bisa digenerate terpisah (background putih bersih)"* → cetak `kantor` clean + 2-Pass Paired prop `meja_kantor`/`kursi_kantor` `1:1` `#FFFFFF` dari BG tersebut.
+  4. `kafe_modern` (#15): *"cetak scene cafe, lalu pisahkan kursinya atau mejanya, tapi nanti jadi sepasang"* → cetak `kafe_modern` clean + 2-Pass Paired prop `kursi_kafe`/`meja_kafe` `1:1` `#FFFFFF` dari BG tersebut.
+  5. `pos_ronda`: *"tidak usah diperbanyak"* → hentikan penambahan `pos_ronda`.
+- **Terobosan Anti-Bayangan Tegas Jendela (`test_deshadow_ab.py`, 29 Des 2026):**
+  - *Mode A (Generate baru, `+0s`):* hapus seluruh kata pemicu arah cahaya (`sunlight/golden/midday/clear blue sky/morning/afternoon`), ganti dengan `uniform flat overcast ambient lighting, diffused wrap-around illumination...` (warna hangat natural tetap terjaga). Default di `sample_v4_mass.py --lighting flat`.
+  - *Mode B (`i2i` De-Shadow Relight `wf02`, `~19s` normal / `~40s` pano):* menyelamatkan gambar jadi (termasuk hasil Nano Banana) agar **100% pixel-identical** tapi seluruh sinar diagonal & kotak cahaya jendela hilang bersih (`p90-p10` turun `-22%` s/d `-26%`).
+- **Keep-alive run panjang:** saat `bgbank_v2` menjalankan batch >18 menit detached, Colab sempat mem-prune sesi setelah Wave 2 (`48/108` aman di Supabase berkat auto-upload per wave!). Jadi selalu jalankan ping ringan periodik atau pecah per 2 wave.
+- **Feedback verbatim user pada `v4_mass` + `v4_soft_w345` (29 Des 2026, total `287` aset):**
+  1. `prop_paired` (`5 rejected`, `2 approved`): *"terlalu tinggi view nya"* (3×), *"terlalu tampak atas sepertinya, dan space untuk duduk karakter sempit, usahakan kursi tanpa pinggiran atau kursi yang agak lebar sehingga muat digunakan"*, *"kaki meja anomali"* → **JANGAN tulis `top tilt / 10-12 degree`** di FLUX.2 klein! Tulis *LOW STRAIGHT-ON EYE-LEVEL camera directly in front* + kursi *WIDE ARMLESS (NO armrests)* + *FOUR simple straight legs*.
+  2. `kantor` clean (`--lighting flat`): **`4/5` approved (`0 rejected`!)** — arah yang sudah tepat.
+  3. `kafe_modern`: *"kalau sudah bolong sampingnya , lebih baik tidak ada pintu"* → dinding tertutup rapi + jendela saja (tanpa pintu ekstra di sebelah bukaan samping).
+  4. `taman_warga` (`3 rejected`): *"terlihat seperti pagar dan tempat kosong saja"* → wajib taman hijau rindang berlapis (rumput, bunga, pohon rindang, lampu taman, jalan setapak), tanpa tembok/pagar memblokir belakang.
+  5. `halaman_belakang`: *"tidak punya jendela begitu, ini seperti teras malahan"* → dinding bata/semen belakang polos tanpa jendela rumah.
+  6. `kamar` (`2 rejected`): *"pintu terhalang, ranjang aneh"*, *"anomali atasnya"* → pastikan jarak jauh & bersih antara ranjang (kiri/kanan) dan pintu (sisi berlawanan), tanpa objek/lemari menutup pintu.
+  7. `koridor_kos` (`3 rejected` pada v4): *"seperti bukan koridor, malah seperti baru masuk ke dalam"* → jangan pakai anchor `TERAS_DEPAN_RUMAH` untuk koridor (sementara kurangi porsi sampai anchor/prompt benar-benar cocok).
+
+## 10. Batch 30 Des 2026 (`v5_flat_20261230_010102` + `v4_more_20261230`, 104 aset)
+
+- Eksekusi persis playbook v4: sesi baru `bgbank_v2` T4 High-RAM (tidak ada
+  sesi lama), `setup_flux_v2.py` detached beres 84s, `sample_v5.py` 56/56
+  (±26 menit) lalu `sample_v4_mass.py` wave 1–2 seed-baru 3100000 48/48
+  (±18 menit). Pantau log via `colab download`, ping kernel tiap ~10 menit
+  dengan client `colab exec` yang dibatasi timeout agar tidak menggantung.
+  Sesi sengaja **dibiarkan hidup** sesuai instruksi user; keeper lama TIDAK
+  dipakai (setup legacy-nya konflik dengan pipeline v2).
+- QC visual agent atas 104 thumbnail: **96 lolos draft, 8 ke `ragu`** —
+  1 teras tampak ruang kosong interior, 1 perumahan dua pintu, 3
+  `koridor_kos` v4 (tetap lemah: hanya 1/4 terbaca selasar; jangan ulangi
+  anchor TERAS untuk koridor), 1 `halaman_belakang` berpintu samping, 1
+  `warung` di balik pagar panjang, 1 prop kursi tamu bersandaran tangan
+  (klausa armless belum 100% dipatuhi model).
+- Prop paired v5 eye-level: **5/6 lolos** — feedback v4 "terlalu tinggi
+  view-nya" teratasi. Metrik luminance 104 thumbnail: rentang 127–240,
+  nol flag crushed/blown.
+- Total Supabase sesudah QC: draft 379, ragu 16, approved 32, rejected 20.

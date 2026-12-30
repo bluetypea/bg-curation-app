@@ -15,6 +15,7 @@ berdasarkan feedback user.
 |---|---|
 | `prd.md` | PRD asli (sumber kebenaran persyaratan) |
 | `LESSONS.md` | Kesalahan agent, solusi terbukti, komentar user, kaidah prompt final — WAJIB dibaca sebelum generate |
+| `PLAYBOOK_PROMPT_DAN_PIPELINE_V4.md` | **Panduan utama v4 (serah terima antar-agent):** setup ComfyUI cepat T4 (`setup_flux_v2.py`), eksekusi detached anti-hang, kaidah prompt afirmatif & TSB Agent #1, 2-Pass Paired (`kantor`/`kafe_modern`), dan hasil uji `v3_preview` |
 | `docs/` | Web kurasi statis GitHub Pages (`index.html`, `app.js`, `style.css`, `config.js`) |
 | `supabase/schema.sql` | SQL tabel `assets`, RLS, bucket `thumbnails` |
 | `scripts/read_feedback.py` | Ringkasan feedback untuk agent (approved rating≥4, notes, kategori ditolak) |
@@ -24,7 +25,11 @@ berdasarkan feedback user.
 | `colab_worker/setup_comfy.py` | Instal ComfyUI + model di Colab |
 | `colab_worker/worker_generate.py` | Generate batch SDXL (ComfyUI API) + upload HF/Supabase |
 | `colab_worker/setup_kontext.py` | Setup ComfyUI + FLUX.1 Kontext dev 12B di Colab (model edit terbaik) |
-| `colab_worker/setup_flux.py` | Setup ComfyUI + FLUX.2 klein 4B GGUF (engine ringan alternatif) |
+| `colab_worker/setup_flux_v2.py` | **Rekomendasi utama v4:** ComfyUI + `flux-2-klein-4b-Q8_0.gguf` + `qwen_3_4b_fp4_flux2.safetensors` + `realesr-animevideov3.pth` (`2.4 MB`) + `--highvram --fp16-vae --fp16-unet` (~16s/img 4K di T4!) |
+| `colab_worker/sample_v2.py` | Helper client cepat + `upscale_batch_anime` terpisah di luar VRAM ComfyUI + test8 |
+| `colab_worker/sample_v3.py` | Preview 22 aset menyerap ilmu Agent #1 `TSB_SEQUENCER` (`16/22` approved, 0 rejected) |
+| `colab_worker/sample_v4_mass.py` | **Driver massal v4 (108 aset, wave-by-wave auto-upload):** 72 BG normal + 12 prop pasangan 1:1 `#FFFFFF` (`kantor`/`kafe_modern`) + 24 panorama `wf01` `1920×768` |
+| `colab_worker/setup_flux.py` | *(Legacy v1)* Setup lama dengan `qwen_3_4b.safetensors` 8 GB & `RealESRGAN_x4plus` 33 MB |
 | `colab_worker/sample_refs_flux.py` | Sample i2i dari `REFERENSI/` (prompt playbook TSB, engine kontext/klein) |
 | `colab_worker/sample_variations.py` | Variasi SIANG baru dari gaya `REFERENSI/` (komposisi baru, bukan pixel-identical) |
 | `colab_worker/recover_samples.py` | Pulihkan batch gagal-Supabase dari `failed_manifest.jsonl` (idempotent) |
