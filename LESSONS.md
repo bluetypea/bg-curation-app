@@ -372,3 +372,39 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
 - Total Supabase sesudah QC: draft 471, ragu 28, approved 32, rejected 20.
   Saran round-3: patch kelima spec di atas atau potong kategorinya,
   baru generate massal lagi.
+
+## 12. Batch round-3 30 Des 2026 (`v5_flat_20261230_044451` + `v4_more3_20261230`, 104 aset) + patch dari komentar user terbaru
+
+- Komentar user baru atas round-2 (30 Des): kamar *"hal aneh di paling
+  kiri itu apa?"* (fragmen lemari terpotong di tepi frame), koridor *"kos
+  aneh, terlalu rapat"* (koridor datar 3 pintu yang sempat lolos QC),
+  teras ×2 *"sekitarnya sempit tertutup pagar, harusnya ada rumah lain
+  atau vegetasi alami"* (+1 reject diam teras carport-kosong), ruko
+  *"semuanya terlihat tertutup, harusnya berisi seperti toko pada
+  umumnya, mungkin bisa tentukan mau toko apa"*, +2 reject diam ruang
+  tamu. Semuanya sudah di-patch ke spec **sebelum** v4_more3 jalan.
+- **Patch yang terbukti berhasil di round-3:**
+  - Koridor: view menyusuri selasar (deretan pintu satu titik hilang)
+    → **4/4 lolos** (sebelumnya 1/4 dua round).
+  - Ruko v4: toko terbuka berisi spesifik (kelontong / warung makan /
+    pakaian / aksesoris HP) → **4/4 lolos**.
+  - Warung: frontal terbuka tanpa penghalang → 4/4 v4 + 2/2 v5 lolos
+    (sebelumnya pagar 2/round).
+  - Halaman belakang spec-2: dinding polos utuh tanpa pintu → lolos.
+  - Prop kursi tamu: bench-seat armless lebar → lolos (sebelumnya
+    selalu bersandaran tangan).
+  - Kamar: lemari wajib utuh di dalam frame → fragmen tepi hilang.
+  - Teras spec-8: interior kosong → eksterior dengan atap & langit.
+- **Kegagalan baru round-3 (6 ragu dari 104; 98 draft lolos — terbaik):**
+  - Framing teras yang dilebarkan (atap tetangga + vegetasi) memicu
+    **multi-pintu di 4/12 teras v4** (#1/#8/#9/#11). Round-4: pertahankan
+    surroundings terbuka tapi tegaskan SATU rumah subjek di tengah,
+    rumah tetangga hanya atap kecil terpotong di tepi jauh.
+  - Kamar spec meja (#47) tetap dua pintu 3 round berturut-turut —
+    ganti/persempit spec itu.
+  - Ruko v5 wave-4 masih shutter tertutup (spec lama, sudah dipatch di
+    file untuk round-4) → langsung `ragu` sesuai komentar user.
+- Eksekusi: sesi `bgbank_v2` round-2 masih hidup (server ComfyUI utuh,
+  tanpa setup ulang), v5 seed 2200000 56/56, v4_more3 wave1-2 seed
+  5300000 48/48, sesi dibiarkan hidup lagi di akhir.
+- Total Supabase sesudah QC: draft 561, ragu 34, approved 32, rejected 28.

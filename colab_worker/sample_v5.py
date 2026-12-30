@@ -163,7 +163,9 @@ def build_jobs(seed_base=950000):
             f"house terrace (open yard, no front fence): {wall}, {roof}, low tiled veranda raised "
             f"one concrete step above empty ground. On the {dside} stands one large clearly framed "
             f"brown wooden single-leaf entry door (~50% height). The {oside} side has only {other}. "
-            f"Flat empty walkway ground across bottom ~24%. {FLAT_TIMES[tl]}. {NO_PEOPLE}")
+            f"Spacious OPEN surroundings: wide yard with glimpses of neighboring rooftops and leafy "
+            f"green trees at the far left and right edges (never a narrow yard squeezed shut between "
+            f"tall blank side walls). Flat empty walkway ground across bottom ~24%. {FLAT_TIMES[tl]}. {NO_PEOPLE}")
 
     # 2 kafe_modern clean — feedback: JANGAN ada pintu di sebelah bukaan samping!
     kafe_specs = [
@@ -206,7 +208,7 @@ def build_jobs(seed_base=950000):
 
     belakang_specs = [
         ("solid weathered plain concrete-and-brick backyard garden boundary wall (completely blank solid masonry — zero house windows, zero porch roof), simple clothesline wire tied across upper wall, low outdoor water faucet with blue plastic bucket near corner, lush banana tree peeking over wall top", "pagi"),
-        ("humble Indonesian backyard alley against a solid mossy grey plastered garden wall (blank masonry, zero windows, zero house facade), hanging empty clotheslines, stacked clay flowerpots and small papaya/mango foliage rising above the wall edge", "siang"),
+        ("small enclosed backyard corner enclosed by one uninterrupted solid mossy grey plastered masonry wall running across the entire background (completely blank solid wall surface), hanging empty clotheslines, stacked clay flowerpots and small papaya/mango foliage rising above the wall edge", "siang"),
     ]
     for i, (desc, tl) in enumerate(belakang_specs):
         add(4, ANCH_TERAS[(i + 5) % len(ANCH_TERAS)], "halaman_belakang", tl, "normal", 1280, 720,
@@ -228,17 +230,20 @@ def build_jobs(seed_base=950000):
 
     for i, (desc, tl) in enumerate([
         ("warung makan sederhana (humble rice stall): faded cream-and-green plywood wall, corrugated zinc canopy, clean glass food showcase with generic covered dishes (zero text), wooden bench beside counter", "pagi"),
-        ("warung kopi kampung: weathered muted blue-grey timber stall, hanging blank colorful sachet silhouettes, glass snack jar case, low wooden bench, tropical banana tree peeking beside", "sore"),
+        ("open-front warung kopi kampung facing the empty road: weathered muted blue-grey timber stall with its serving counter fully open and unobstructed toward the road, hanging blank colorful sachet silhouettes inside the stall opening, glass snack jar case on the counter, low wooden bench beside the counter, tropical banana tree peeking beside", "sore"),
     ]):
         add(4, ANCH_OUT[(i + 3) % len(ANCH_OUT)], "warung", tl, "normal", 1280, 720,
-            f"{STYLE_FOLLOW}Straight-on eye-level front view of an Indonesian {desc}. "
+            f"{STYLE_FOLLOW}Straight-on eye-level flat frontal view from directly across the road "
+            f"of an Indonesian {desc}, nothing standing between the empty road and the stall front. "
             f"Completely empty flat roadside asphalt across bottom ~26%. {FLAT_TIMES[tl]}. {NO_PEOPLE}")
 
     add(4, ANCH_OUT[1], "ruko", "siang", "normal", 1280, 720,
-        f"{STYLE_FOLLOW}Straight-on eye-level front view of a modest two-story Indonesian ruko: "
-        f"ground floor left two-thirds occupied entirely by one closed pale-grey rolling shutter; "
-        f"ground floor right bay holds one single narrow painted wooden entry door beside a light "
-        f"switch. Blank weathered white signboard above awning (zero text). Upper floor has muted "
+        f"{STYLE_FOLLOW}Straight-on eye-level front view of a modest two-story Indonesian ruko "
+        f"whose shop stands OPEN and filled with goods: ground floor left two-thirds is one wide "
+        f"open kelontong grocery shopfront with wooden shelves holding colorful packaged goods, "
+        f"glass jars and hanging plain sachets inside; ground floor right bay holds one single "
+        f"narrow painted wooden entry door beside a light switch. Blank weathered white signboard "
+        f"above awning (zero text). Upper floor has muted "
         f"cream wall, two shuttered wooden windows, one AC outdoor unit. Flat empty sidewalk "
         f"across bottom ~25%. {FLAT_TIMES['siang']}. {NO_PEOPLE}")
 
@@ -247,7 +252,7 @@ def build_jobs(seed_base=950000):
         ("v5_kantor_01", "a single dark-walnut rectangular office desk with FOUR simple straight sturdy wooden legs resting flat on the exact same horizontal line, clean flat front apron panel, closed laptop lying flat on top"),
         ("v5_kantor_02", "a single warm-oak rectangular office desk with simple solid side-panel legs and one small drawer box on the right resting completely flat on one straight baseline"),
         ("v5_kantor_01", "a single WIDE ARMLESS office chair (broad flat unobstructed black cushioned seat, simple straight medium backrest, NO armrests at all, four clean straight steel legs resting flat on one baseline, facing three-quarter front)"),
-        ("v5_kantor_04", "a single WIDE ARMLESS wooden Indonesian guest chair (broad open padded cream seat cushion, plain low flat wooden backrest, NO armrests at all, four clean straight wooden legs resting flat on one baseline, facing three-quarter front)"),
+        ("v5_kantor_04", "a single WIDE ARMLESS low wooden guest bench-seat (one broad flat open padded cream seat cushion as wide as a small bench seat, plain low flat wooden backrest panel, completely open sides with NO armrests at all, four clean straight sturdy wooden legs resting flat on one baseline, facing three-quarter front)"),
         ("v5_kafe_01", "a single WIDE ARMLESS minimalist natural-oak cafe chair (broad flat open beige seat cushion, simple low curved wooden backrest, NO armrests at all, four sturdy straight wooden legs resting flat on one baseline, facing three-quarter front)"),
         ("v5_kafe_02", "a single small square warm-wood cafe table with clean straight FOUR sturdy wooden legs resting flat on one horizontal baseline and completely flat bare empty tabletop"),
     ]

@@ -136,7 +136,7 @@ def build_jobs(seed_base=840000, lighting="flat"):
         ("faded dusty blue-grey plaster wall with white window trim", "low zinc-and-timber lean-to veranda roof", "RIGHT", "LEFT", "wooden casement window, old wall mailbox beside it, and potted sansevieria at the outer edge", "siang"),
         ("warm peach-cream painted wall with natural stone lower plinth", "flat-edged terracotta tiled porch roof", "LEFT", "RIGHT", "two-pane window with dark-brown wooden frame and a simple rattan stool at the far right corner", "pagi"),
         ("humble muted olive-tan kontrakan plaster wall", "aged corrugated metal eaves with steel slim poles", "CENTER-RIGHT", "LEFT", "small barred wooden window, light switch, and doormat right below the entry", "sore"),
-        ("clean matte warm off-white minimalist wall with grey lower trim", "modern flat concrete canopy with recessed soffit", "LEFT", "RIGHT", "tall aluminium-framed window with rolled blind and small potted monstera at the far right", "siang"),
+        ("clean matte warm off-white minimalist EXTERIOR facade wall with grey lower trim", "low-pitched dark clay-tile roof with wide eaves over an open-front terrace, open yard and a strip of sky visible above the roofline", "LEFT", "RIGHT", "tall aluminium-framed window with rolled blind and small potted monstera at the far right", "siang"),
         ("weathered terracotta-beige village home plaster", "traditional clay-tile joglo-inspired porch overhang", "RIGHT", "LEFT", "carved-frame modest wooden window and old long wooden bench far on the left side", "pagi"),
         ("soft pale mint-grey painted plaster wall", "brown-painted timber veranda awning with clay tiles", "CENTER-LEFT", "RIGHT", "plain wooden window with tied curtain and two small clay pots tucked at the far corner", "siang"),
         ("pale warm taupe plastered kontrakan petak facade", "simple grey steel awning covering the raised tiled porch", "RIGHT", "LEFT", "wooden window with modest patterned curtain and laundry hook rack on the far side", "pagi"),
@@ -146,10 +146,14 @@ def build_jobs(seed_base=840000, lighting="flat"):
         prompt = (
             f"{STYLE_FOLLOW}Medium-tight straight-on eye-level front view of a unique Indonesian "
             f"house terrace (action stage framing, no front fence): {wall}, {roof}, low tiled "
-            f"veranda raised one concrete step above empty ground. On the {dside} side stands "
-            f"one large clearly framed brown wooden single-leaf entry door (~50% frame height) "
-            f"with handle and light switch plate. The {oside} side has only {other_desc}. "
-            f"Open unobstructed porch with flat empty walkway ground across bottom ~24%. "
+            f"shallow veranda raised one concrete step above empty ground, the house front wall "
+            f"and entry door directly behind the veranda (a house veranda, never an empty carport "
+            f"bay). On the {dside} side stands one large clearly framed brown wooden single-leaf "
+            f"entry door (~50% frame height) with handle and light switch plate. The {oside} side "
+            f"has only {other_desc}. Spacious OPEN surroundings: wide yard with glimpses of "
+            f"neighboring rooftops and leafy green trees at the far left and right edges (never a "
+            f"narrow yard squeezed shut between tall blank side walls). Open unobstructed porch "
+            f"with flat empty walkway ground across bottom ~24%. "
             f"{TIMES[tl]}. {NO_PEOPLE}"
         )
         add(1, ANCH_TERAS[i % len(ANCH_TERAS)], "teras_depan", tl, "normal", 1280, 720, prompt)
@@ -207,17 +211,18 @@ def build_jobs(seed_base=840000, lighting="flat"):
         add(2, ANCH_OUT[i % len(ANCH_OUT)], "perumahan", tl, "normal", 1280, 720, prompt)
 
     ruko_specs = [
-        ("pale-grey metal rolling shutter", "muted cream upper wall", "RIGHT", "LEFT", "two shuttered wooden windows and one AC outdoor unit", "siang"),
-        ("soft teal-blue metal rolling shutter", "warm off-white upper wall", "LEFT", "RIGHT", "two brown-framed windows and small striped canvas awning", "pagi"),
-        ("faded beige metal rolling shutter", "soft terracotta-beige upper wall", "RIGHT", "LEFT", "two simple glass windows with pale curtains and AC unit", "sore"),
-        ("muted sage-green rolling shutter", "pale grey-cream upper wall", "LEFT", "RIGHT", "shuttered upper windows and neat flat rain canopy", "siang"),
+        ("open kelontong grocery shopfront with wooden shelves holding colorful packaged goods, glass jars and hanging sachets", "muted cream upper wall", "RIGHT", "LEFT", "two shuttered wooden windows and one AC outdoor unit", "siang"),
+        ("open warung makan front with glass food display case of covered dishes and a plain hanging board (blank, zero text)", "warm off-white upper wall", "LEFT", "RIGHT", "two brown-framed windows and small striped canvas awning", "pagi"),
+        ("open clothing shop front with racks of plain hanging garments and folded garments on wooden shelves", "soft terracotta-beige upper wall", "RIGHT", "LEFT", "two simple glass windows with pale curtains and AC unit", "sore"),
+        ("open phone-accessories shopfront with boxed-goods shelves and a display counter", "pale grey-cream upper wall", "LEFT", "RIGHT", "shuttered upper windows and neat flat rain canopy", "siang"),
     ]
     for i, (shutter, uwall, dside, oside, upper, tl) in enumerate(ruko_specs):
         prompt = (
             f"{STYLE_FOLLOW}Straight-on eye-level front view of a modest two-story Indonesian "
-            f"shop-house (ruko): ground floor {oside} two-thirds is occupied entirely by one wide "
-            f"closed {shutter}; ground floor {dside} bay holds one single narrow painted wooden "
-            f"entry door beside a small light switch. Plain blank weathered signboard above the "
+            f"shop-house (ruko) whose ground-floor shop stands OPEN and filled with goods: ground "
+            f"floor {oside} two-thirds is one wide open shopfront revealing {shutter} inside; "
+            f"ground floor {dside} bay holds one single narrow painted wooden entry door beside a "
+            f"small light switch. Plain blank weathered signboard above the "
             f"awning (empty, zero text). Upper story has {uwall}, {upper}. Edges of neighboring "
             f"pastel ruko peek at far sides. Empty flat concrete sidewalk and asphalt edge across "
             f"bottom ~25%. {TIMES[tl]}. {NO_PEOPLE}"
@@ -232,8 +237,10 @@ def build_jobs(seed_base=840000, lighting="flat"):
     ]
     for i, (kind_desc, mat_desc, tl) in enumerate(warung_specs):
         prompt = (
-            f"{STYLE_FOLLOW}Straight-on eye-level front view of a humble Indonesian {kind_desc} "
-            f"beside a quiet kampung road: {mat_desc}, timber serving counter, clean glass display "
+            f"{STYLE_FOLLOW}Straight-on eye-level FLAT FRONTAL view from directly across the road "
+            f"of a humble Indonesian {kind_desc} standing at the road edge: {mat_desc}, open serving "
+            f"counter facing the camera with completely clear unobstructed empty asphalt between "
+            f"camera and counter (nothing standing in front of the stall), clean glass display "
             f"case holding generic simple jars and covered trays (no readable brand text), long "
             f"wooden bench tucked beside the counter, leafy banana or mango tree peeking at the far "
             f"side. Completely empty flat roadside asphalt across bottom ~26%. {TIMES[tl]}. {NO_PEOPLE}"
@@ -242,17 +249,20 @@ def build_jobs(seed_base=840000, lighting="flat"):
 
     kos_specs = [
         ("modern exclusive boarding-house corridor (selasar kos eksklusif)", "clean matte warm-cream and light-grey walls, dark walnut room doors with small blank steel number plates", "pagi"),
-        ("modest Indonesian rental-unit walkway (selasar kontrakan petak)", "weathered pale-sage plaster wall, brown wooden doors with modest square barred windows beside them", "siang"),
-        ("quiet upper-floor apartment / kos hallway", "soft warm ivory plaster, slim wooden shoe rack, clean off-white porcelain floor, neat row of warm oak room doors", "sore"),
-        ("simple older boarding-house porch (teras deretan kamar kos)", "pale ochre-cream wall, sloping corrugated canopy eaves, dark-brown wooden room doors with small doormats", "pagi"),
+        ("modest Indonesian rental-unit corridor (selasar kontrakan petak)", "weathered pale-sage plaster wall, brown wooden room doors with small doormats and a slim shoe rack tucked against the wall", "siang"),
+        ("quiet upper-floor kos corridor hallway", "soft warm ivory plaster wall, slim wooden shoe rack, clean off-white porcelain floor, neat row of warm oak room doors", "sore"),
+        ("simple older boarding-house corridor walkway", "pale ochre-cream wall under a sloping corrugated canopy roof, dark-brown wooden room doors with small doormats", "pagi"),
     ]
     for i, (title, detail, tl) in enumerate(kos_specs):
         prompt = (
-            f"{STYLE_FOLLOW}Medium-tight straight-on eye-level view of an Indonesian {title} "
-            f"(action stage hallway — NOT a distant building facade): {detail}, three doors "
-            f"evenly spaced side by side (~50% frame height), small welcome doormats, light "
-            f"switches, and thin ceiling/eave strip (~12% top). Flat empty tiled hallway floor "
-            f"across the entire bottom ~23%. {TIMES[tl]}. {NO_PEOPLE}"
+            f"{STYLE_FOLLOW}Straight-on eye-level view FROM ONE END looking ALONG an Indonesian "
+            f"{title} (camera standing on the walkway axis facing down the full length of the "
+            f"corridor): {detail}. Along the LEFT wall recedes a neat one-point-perspective row "
+            f"of THREE closed room doors (large ~50% frame height near the camera, gradually "
+            f"smaller with distance), each with a small doormat and blank number plate. Thin "
+            f"canopy or ceiling strip above (~12% top), open daylit edge along the right side of "
+            f"the walkway. Flat empty tiled walkway floor leading away into the distance across "
+            f"the bottom ~25%. {TIMES[tl]}. {NO_PEOPLE}"
         )
         add(2, ANCH_TERAS[i % len(ANCH_TERAS)], "koridor_kos", tl, "normal", 1280, 720, prompt)
 
@@ -275,7 +285,10 @@ def build_jobs(seed_base=840000, lighting="flat"):
             f"(side-profile view showing full length, two pillows, {blanket}). On the {dside} side "
             f"of the back wall stands one large warm medium-brown wooden panel entry door (~52% "
             f"frame height, clear frame, light switch beside it), clearly far from a slim dark-"
-            f"brown wardrobe tucked at the far {bside} edge. Simple everyday Indonesian details: "
+            f"brown wardrobe standing FULLY INSIDE the frame flat against the back wall near the "
+            f"{bside} corner (the entire wardrobe completely visible with clear margin from every "
+            f"frame edge, nothing cropped or half-cut at the frame edges). Simple everyday "
+            f"Indonesian details: "
             f"{props}. Clean bare surfaces without any bedside lamp or table lamp. "
             f"{TIMES[tl]}. {NO_PEOPLE}"
         )
