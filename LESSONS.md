@@ -532,3 +532,49 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   adalah transfer struktur gerobak/warung, sesuai permintaan user
   ("cek gerobak real + PROPS, buatkan versi usaha lainnya").
 - Total Supabase sesudah QC: draft 778, ragu 62, approved 40, rejected 33.
+
+## 16. Koreksi batch real-world (feedback user keras, 31 Des 2026)
+
+- **Batch v6 (`realworld_20261231`) DITOLAK user & dipindah SEMUA ke
+  `ragu`** (32 aset): (1) style terlalu realistis — penyebab terbukti:
+  bahasa kamera foto ("shot on 35mm lens", "f/8", "deep focus") menarik
+  Klein ke fotorealisme dan klausul gaya digeser ke belakang;
+  (2) gerobak dibuat sebagai BG scene berbayar background, padahal
+  gerobak adalah **prop** yang harus putih bersih ala PROPS;
+  (3) rumah panggung/tradisional (betang, jerami, balai, joglo,
+  limasan, gadang) **bukan rumah warga biasa Indonesia** — yang umum
+  adalah rumah tembok/bata plester sederhana kampung & kota kecil.
+- **KAIDAH BARU (mengikat semua batch berikutnya):**
+  (a) STYLE LOCK selalu kalimat pertama persis pola terbukti
+  (`STYLE_FOLLOW`/`STYLE_PAIR_PROP`) dan **DILARANG kata kamera foto/
+  lensa/f-stop** di prompt BG/prop (formula v6 §15 poin kamera
+  DICABUT — subjek-material-hex tetap boleh, bahasa fotografer tidak);
+  (b) gerobak = prop putih `#FFFFFF` (kind `prop`, 2048²), BUKAN BG
+  scene jalanan; (c) rumah hanya tembok/bata warga biasa (termasuk
+  varian sangat umum: setengah diplester, bata ekspos, sedang
+  dibangun) — tanpa pagar depan `(no front fence or gate)`, jendela
+  "dark glass" eksplisit, 1 pintu utuh tak terhalangi.
+- **Batch koreksi `realworld2_20261231`** (driver
+  `colab_worker/sample_realworld2.py`, 28 percobaan: 14 rumah warga +
+  14 gerobak prop putih; template rumah/prop meniru persis
+  `sample_v4_mass`/`sample_props_daily`): QC seleksi **20 terbaik
+  draft (9 rumah + 11 prop), 8 ragu**. Style kembali standar 2D
+  (terverifikasi visual semua sheet). Juara prop: bakso dorong
+  (#15, etalase 4 tray + panci sup), bakso motor (#16), tahu krispi
+  & molenmini PROPS (#24/#25 eksak bentuk kotak PROPS), ayam geprek
+  3/4 kanopi piramida polos (#26). Juara rumah: bata sedang dibangun
+  (#7 ≈ foto asli), seng biru teras (#2), setengah diplester (#6).
+- **Pola gagal baru rw2 yang harus diingat:** model sering membuat
+  **DUA rumah** padahal prompt "one house" (#1/#3/#14) — kalimat
+  "one modest house" + "set comfortably back" wajib dipertahankan,
+  tetap QC zoom yang menangkap; tembok depan masih muncul sesekali
+  (#5/#9) walau ada "(no front fence or gate)"; prop martabak panel
+  nama raksasa mengalahkan griddle (#22); angkringan terlalu gelap
+  (#19). Zoom individual kandidat borderline tetap wajib (sheet
+  menyesatkan dua arah: #15 bakso terlihat kecil di sheet, ternyata
+  sangat bagus saat dizoom).
+- Lembar banding koreksi: `colab_worker/output/report_realworld2/pairs2_sheet1_rumah9.jpg`
+  + `pairs2_sheet2_prop11.jpg` (script
+  `scripts/make_realworld2_pairs.py`; rumah = pasangan tipologi dari
+  pool foto yang sama, prop = foto/PROPS asli vs putih bersih).
+- Total Supabase sesudah QC: draft 778, ragu 90, approved 40, rejected 33.
