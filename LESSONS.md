@@ -648,3 +648,44 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   script `scripts/fetch_thumbs_bucket.py` sekarang disimpan di repo
   dan dipakai untuk semua QC chunk berikutnya.
 - Total Supabase sesudah QC C2: draft 937, ragu 127, approved 40, rejected 33.
+
+## 19. BG-300/400 selesai: 396 percobaan, 330 draft baru, 66 ragu; sesi Colab mati 5× (semua ter-resume tanpa kehilangan baris) (31 Des 2026)
+
+- **Komposisi total (semua BG, tanpa prop):** C1 96 (pano_drama w1–4 +
+  v4 w1–2) → 75 draft/21 ragu. C2 100 (pano_drama w5–8 + v4 w3 +
+  v5 w3 + v5 w1) → 84/16. C3 102 ter-insert (v4 pano w5 24 + v5 pano
+  w2 12 + v5 w4 parsial 6 + v4 w2 24 + pano_drama w1–2 ulang 24 +
+  v5 w1 ulang 12) → 90/12. C4 98 (pano_drama w3–6 ulang 48 + v5 w3
+  ulang 16 + v5 w4 10 + v4 w2 ulang 24) → 81/17. **Grand total
+  396 percobaan ter-upload, 330 draft baru, 66 ke `ragu`.**
+- **Spec yang gagal di SEMUA seed (perbaiki wording spec, bukan seed):**
+  (a) pano halte — panel shelter abu kosong selalu mendominasi tengah
+  (gagal 3× berturut); (b) halaman belakang v5 wave 4 — sudut tembok
+  kosong tanpa pintu/tanaman (gagal 4×; halaman v4 yang ada pintu +
+  jemuran justru lolos); (c) pano gang/kanal/sungai/jalan-tanah/bambu
+  — vista ke titik tengah adalah sifat deskripsinya, buang dari
+  daftar pano berikutnya atau tulis ulang sebagai strip permukiman
+  menyamping; (d) perumahan spec tertentu (v4 #1/#2, v5w4 #1) selalu
+  jadi dua rumah + tembok — fasad simetris "two windows + door"
+  memicu rumah kembar.
+- **Yang terbukti paling aman (pertahankan):** interior flat v5
+  (kantor/ruang-tamu/teras/kafe/dapur) lolos ~94% di dua run;
+  koridor frontal patched 12/12; kamar patched (tanpa lemari) 18/18;
+  pano strip permukiman/kios/ruko ~85–90%. Pintu ganda tetap pola
+  gagal #1 di fasad simetris (teras v4) — disaring QC, bukan prompt.
+- **Operasional (pelajaran keras):** sesi Colab T4 mati sendiri
+  5× selama run ini (±35–70 menit per sesi). Tidak ada satu pun
+  baris hilang: upload per-wave + verifikasi `count by batch_name`
+  + resume wave yang belum masuk + thumbnail QC dari bucket
+  Supabase (`scripts/fetch_thumbs_bucket.py`) menutup semua celah.
+  Sesi yang mati setelah generate selesai tidak masalah — yang
+  penting cek hitungan DB sebelum menyimpulkan apa pun.
+- **Taksonomi:** `backfill_taxonomy.py --apply` dijalankan di akhir:
+  48 baris terisi (tepat pano C1 yang insert-nya sebelum
+  `bg_taxonomy` ter-upload), 1289 sudah terisi otomatis oleh
+  `enrich_row` di uploader. Coverage akhir: kind/theme 1337/1337,
+  subtag 1305, time_of_day 1207, dimensi 1309.
+- **Total Supabase akhir: draft 1108, ragu 156, approved 40,
+  rejected 33, promoted 0 (1337 baris).** User tinggal kurasi di web
+  (filter kind/theme/subtag sekarang terisi); yang di Meragukan
+  adalah 66 kegagalan QC batch ini + 90 lama.
