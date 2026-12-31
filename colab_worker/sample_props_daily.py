@@ -158,20 +158,60 @@ SPECS = [
     ("kantung_kelereng", "small drawstring cloth pouch with a few glass marbles spilling out at its base"),
     ("buku_cerita_anak", "closed hardcover childrens storybook with a plain colorful illustrated cover (no readable text), standing upright slightly tilted"),
 ]
+SPECS2 = [
+    ("kendi_tanah_liat_samping", "traditional clay water jug (kendi) seen from the exact SIDE PROFILE: rounded terracotta body, narrow neck and pouring lip pointing left, small drinking opening on top, solid flat base"),
+    ("lampu_teplok_samping", "simple kerosene oil lamp (lampu teplok) from the exact SIDE PROFILE: glass chimney, metal font tank with handle loop, flat stable base"),
+    ("ransel_dewasa_belakang", "adult backpack seen from the BACK (rear view): padded back panel facing the camera with two shoulder straps hanging naturally on both sides, top grab handle, solid bottom — a back view, not the front pocket side"),
+    ("rol_kabel_listrik", "extension cable reel with thick black cable coiled around its spool, small plug at the end, flat round base"),
+    ("obeng_tunggal_merah", "single large screwdriver with a red plastic handle standing upright on its flat handle end, metal shaft pointing straight up"),
+    ("palu_martil_samping", "claw hammer from the exact SIDE PROFILE: wooden handle rising diagonally, steel claw head at the top, standing upright on the flat face of the head"),
+    ("tang_kombinasi_samping", "combination pliers from the exact SIDE PROFILE with closed jaws pointing up and dipped plastic handles down, standing on the handle ends"),
+    ("sekop_tanah_kecil", "small garden hand trowel from the exact SIDE PROFILE: flat metal scoop blade resting on the baseline, short wooden handle rising diagonally"),
+    ("pot_bunga_tanah", "terracotta flowerpot with a leafy green plant, pot rim clearly visible, solid flat base, plant height about equal to pot height"),
+    ("semprotan_air_plastik", "plain plastic hand spray bottle with trigger head, translucent body, flat round base, blank label area without text"),
+    ("rak_piring_plastik", "plastic dish rack with vertical plate slots holding three plain white plates upright inside it, flat stable base"),
+    ("tempat_tisu_rotan", "woven rattan tissue box holder with one white tissue sheet peeking from the oval slot on top, flat base"),
+    ("wadah_bumbu_susun", "stack of three small round spice containers with fitted lids in muted colors, completely blank labels"),
+    ("toples_kerupuk_besar", "large clear plastic jar densely filled with round raw crackers, lid screwed on top, flat base"),
+    ("kaleng_biskuit_bulat", "round butter-biscuit tin with a plain patterned lid (no text, no logos), standing upright"),
+    ("centong_sayur_samping", "plastic soup ladle from the exact SIDE PROFILE: deep round bowl at the bottom resting on the baseline, long handle rising up"),
+    ("parutan_kelapa_duduk", "traditional seated coconut grater in three-quarter front-low view: low wooden seat board with a serrated metal blade at the front edge and a coconut half resting on the blade"),
+    ("sikat_gigi_tunggal", "single toothbrush with a small toothpaste blob on the bristles, standing upright on its flat handle end"),
+    ("gayung_tempurung", "coconut-shell water dipper (gayung batok) with a short bamboo handle, dark brown shell bowl facing front-up resting on its flat cut rim"),
+    ("bendera_merah_putih", "small Indonesian red-and-white flag on a wooden pole held upright, flag fabric waving gently to one side in flat front view, pole base resting on the baseline"),
+    ("karung_beras_besar", "large woven rice sack in 25 kg style tied at the top, bulging body with flat stable bottom, completely blank sack surface without text"),
+    ("peti_kayu_sayur", "wooden vegetable crate filled with round cabbages, horizontal slatted sides, flat base"),
+    ("troli_pasar_samping", "small two-wheel market hand trolley seen from the exact SIDE PROFILE as if being pulled: tilted frame with handle angled back, toe plate down, two wheels resting on the baseline"),
+    ("tas_pinggang_kain", "fabric waist bag (tas pinggang) in three-quarter front view with its adjustable strap forming a loop behind the pouch, solid rounded pouch bottom"),
+    ("topi_baseball_polos", "plain baseball cap in three-quarter side view showing the curved brim pointing left, completely blank panels without logos or text"),
+    ("kacamata_baca", "wire-frame reading glasses in three-quarter front view with temples open, clear blank lenses, resting on the bottom rims"),
+    ("jam_dinding_bundar", "round wall clock facing the camera with a plain white face, simple hour markers without numbers or text, two hands, small hanging loop on top"),
+    ("bingkai_foto_kosong", "empty standing photo frame in three-quarter front view with a completely blank white inner area and a small support leg behind, flat base"),
+    ("cermin_tangan", "hand mirror facing the camera showing a smooth pale reflective mirror surface, short handle below the round frame"),
+    ("sofa_bench_1seat_armless", "low wide ONE-seat bench sofa: a single broad seat cushion as wide as a small bench, completely OPEN sides with NO armrests at all (no side bolsters), plain low backrest panel, four short straight wooden legs on one baseline"),
+]
 assert len(SPECS) == 100, len(SPECS)
+assert len(SPECS2) == 30, len(SPECS2)
 
 
-def build_jobs(seed_base=4400000):
+def build_jobs(seed_base=4400000, specs=None):
     jobs = []
-    for i, (tag, desc) in enumerate(SPECS, start=1):
+    use_set = specs or SPECS
+    daily2 = use_set is SPECS2
+    cam = (
+        "LOW STRAIGHT-ON EYE-LEVEL CAMERA at object height with the viewpoint exactly as described "
+        "below (front view, exact side profile, back view, or three-quarter view): "
+        if daily2 else
+        "LOW STRAIGHT-ON EYE-LEVEL FRONT CAMERA directly in front at object height: "
+    )
+    for i, (tag, desc) in enumerate(use_set, start=1):
         prompt = (
             f"{STYLE_PAIR_PROP}Single isolated {desc}, centered with generous empty margin on a "
-            f"completely pure solid flat white background (#FFFFFF). LOW STRAIGHT-ON EYE-LEVEL FRONT "
-            f"CAMERA directly in front at object height: almost flat front elevation showing the FULL "
-            f"height of the object and only a very thin sliver of any top surface, zero high-angle "
-            f"looking down, no top-down view. The object rests on one flat horizontal baseline with "
-            f"every leg and bottom edge sitting on the same line. Clean crisp ink silhouette, flat "
-            f"even diffused light, pure white background. {NO_PEOPLE}"
+            f"completely pure solid flat white background (#FFFFFF). {cam}almost flat elevation "
+            f"showing the FULL height of the object and only a very thin sliver of any top surface, "
+            f"zero high-angle looking down, no top-down view. The object rests on one flat horizontal "
+            f"baseline with every leg and bottom edge sitting on the same line. Clean crisp ink "
+            f"silhouette, flat even diffused light, pure white background. {NO_PEOPLE}"
         )
         jobs.append({
             "wave": (i - 1) // 10 + 1, "index": i, "tag": tag,
@@ -244,6 +284,7 @@ def parse_args():
     ap.add_argument("--batch-name", default="")
     ap.add_argument("--waves", default="1,2,3,4,5,6,7,8,9,10")
     ap.add_argument("--seed-base", type=int, default=4400000)
+    ap.add_argument("--set", choices=["daily1", "daily2"], default="daily1")
     ap.add_argument("--clip-name", default="qwen_3_4b_fp4_flux2.safetensors")
     ap.add_argument("--target-w", type=int, default=2048)
     ap.add_argument("--no-upload", action="store_true")
@@ -253,7 +294,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    all_jobs = build_jobs(args.seed_base)
+    all_jobs = build_jobs(args.seed_base, specs=(SPECS2 if args.set == "daily2" else SPECS))
     want_waves = {int(x.strip()) for x in args.waves.split(",") if x.strip().isdigit()}
     selected = [j for j in all_jobs if j["wave"] in want_waves]
     batch_name = wg.slugify(args.batch_name or "props_daily_" + datetime.now().strftime("%Y%m%d_%H%M%S"))

@@ -446,3 +446,29 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   menggantung diganti wrapped-exec baru (berhasil). Sesi `bgbank_v2`
   tetap dibiarkan hidup.
 - Total Supabase sesudah QC: draft 734, ragu 44, approved 40, rejected 33.
+
+## 14. Batch prop daily-2 (30) 31 Des 2026 (`props_daily2_20261231`)
+
+- Feedback user atas `props_daily` pertama yang sudah diakomodasi:
+  prop sebaiknya punya **view samping dan belakang** agar cocok
+  dipegang karakter 2D dari samping; **combo dua benda harus dipisah**
+  (wajan+sutil, talenan+pisau); mangkok soto/bakso masih terlalu
+  tinggi view-nya; es kelapa & dispenser & "hp jadul" (salah bentuk)
+  ditolak/dikomentari jelek. Set baru `SPECS2` di `sample_props_daily.py`
+  (`--set daily2`) memakai template kamera per-deskripsi (front /
+  profil samping / belakang / 3-4) dan satu objek per file.
+- Sesi sebelumnya sudah tidak aktif (perintah stop dijalankan, tidak
+  ada sesi); sesi baru T4 reguler (T4-HM 503 sekali ini), setup ulang,
+  generate 30/30 ±15 menit, sesi dibiarkan hidup lagi di akhir.
+- QC visual agent: **24 lolos, 6 ragu**. Sukses view baru: ransel
+  dewasa tampak BELAKANG (panel punggung + strap) ✓, troli pasar
+  profil samping opsi tarik ✓, kendi & lampu teplok & palu profil
+  samping ✓. Gagal: rak piring (piring putih hanya rangka tak
+  terbaca), centong & sikat gigi (tipis nyaris tak terlihat di putih),
+  parutan kelapa (tampak atas mungil), jam dinding (jadi jam saku),
+  sofa bench armless (gagal lagi jadi sofa bersandaran tangan —
+  kata "sofa" mengalahkan klausa armless; round berikutnya pakai
+  objek "waiting bench" tanpa kata sofa, atau terima rate gagalnya).
+  Pelajaran: benda tipis/putih kecil di latar putih hilang — beri
+  warna kontras atau hindari spec seperti itu.
+- Total Supabase sesudah QC: draft 758, ragu 50, approved 40, rejected 33.
