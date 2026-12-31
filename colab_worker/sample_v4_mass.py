@@ -255,14 +255,15 @@ def build_jobs(seed_base=840000, lighting="flat"):
     ]
     for i, (title, detail, tl) in enumerate(kos_specs):
         prompt = (
-            f"{STYLE_FOLLOW}Straight-on eye-level view FROM ONE END looking ALONG an Indonesian "
-            f"{title} (camera standing on the walkway axis facing down the full length of the "
-            f"corridor): {detail}. Along the LEFT wall recedes a neat one-point-perspective row "
-            f"of THREE closed room doors (large ~50% frame height near the camera, gradually "
-            f"smaller with distance), each with a small doormat and blank number plate. Thin "
-            f"canopy or ceiling strip above (~12% top), open daylit edge along the right side of "
-            f"the walkway. Flat empty tiled walkway floor leading away into the distance across "
-            f"the bottom ~25%. {TIMES[tl]}. {NO_PEOPLE}"
+            f"{STYLE_FOLLOW}Strict medium-tight 16:9 straight-on eye-level FRONTAL view of an "
+            f"Indonesian {title} facing a FLAT BACK WALL straight-on (camera directly in front "
+            f"of the wall in a wide horizontal composition, NOT looking along a corridor, NO "
+            f"one-point perspective down a hallway): {detail}. Across the back wall stand FOUR "
+            f"closed room doors spaced widely and evenly apart in one horizontal row (each door "
+            f"~52% frame height with a full clear rectangular frame completely visible and "
+            f"unobstructed, small doormat in front of each), separated by wide bare wall panels. "
+            f"Thin ceiling or canopy strip above (~12% top). Flat empty tiled walkway floor "
+            f"across the bottom ~25% where characters can stand. {FLAT_TIMES[tl]}. {NO_PEOPLE}"
         )
         add(2, ANCH_TERAS[i % len(ANCH_TERAS)], "koridor_kos", tl, "normal", 1280, 720, prompt)
 
@@ -284,10 +285,9 @@ def build_jobs(seed_base=840000, lighting="flat"):
             f"sideways flat against the {bside} back wall sits a modest wooden single bed "
             f"(side-profile view showing full length, two pillows, {blanket}). On the {dside} side "
             f"of the back wall stands one large warm medium-brown wooden panel entry door (~52% "
-            f"frame height, clear frame, light switch beside it), clearly far from a slim dark-"
-            f"brown wardrobe standing FULLY INSIDE the frame flat against the back wall near the "
-            f"{bside} corner (the entire wardrobe completely visible with clear margin from every "
-            f"frame edge, nothing cropped or half-cut at the frame edges). Simple everyday "
+            f"frame height, clear frame, light switch beside it). The back wall beside the door "
+            f"stays completely bare and flat with nothing standing anywhere near the door, so "
+            f"the whole door leaf stays fully visible and completely unobstructed. Simple everyday "
             f"Indonesian details: "
             f"{props}. Clean bare surfaces without any bedside lamp or table lamp. "
             f"{TIMES[tl]}. {NO_PEOPLE}"

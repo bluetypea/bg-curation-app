@@ -53,7 +53,7 @@ from sample_v4_mass import (  # noqa: E402
 import worker_generate as wg  # noqa: E402
 
 
-def build_jobs(seed_base=950000):
+def build_jobs(seed_base=950000, include_props=True):
     jobs = []
     seq = [0]
 
@@ -256,7 +256,7 @@ def build_jobs(seed_base=950000):
         ("v5_kafe_01", "a single WIDE ARMLESS minimalist natural-oak cafe chair (broad flat open beige seat cushion, simple low curved wooden backrest, NO armrests at all, four sturdy straight wooden legs resting flat on one baseline, facing three-quarter front)"),
         ("v5_kafe_02", "a single small square warm-wood cafe table with clean straight FOUR sturdy wooden legs resting flat on one horizontal baseline and completely flat bare empty tabletop"),
     ]
-    for pkey, desc in paired_props:
+    for pkey, desc in (paired_props if include_props else []):
         add(4, f"PAIR::{pkey}", "prop_paired", "netral", "prop", 1024, 1024,
             f"{STYLE_PAIR_PROP}Single isolated {desc}, centered with generous white margin on "
             "a completely pure solid flat white background (#FFFFFF). LOW STRAIGHT-ON EYE-LEVEL "
@@ -281,13 +281,14 @@ def parse_args():
     ap.add_argument("--clip-name", default="qwen_3_4b_fp4_flux2.safetensors")
     ap.add_argument("--target-w", type=int, default=3840)
     ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--no-props", action="store_true", help="Lewati 6 paired props di wave 4 (batch BG-only).")
     ap.add_argument("--dry-run", action="store_true")
     return ap.parse_known_args()[0]
 
 
 def main():
     args = parse_args()
-    all_jobs = build_jobs(args.seed_base)
+    all_jobs = build_jobs(args.seed_base, include_props=not args.no_props)
     want_waves = {int(x.strip()) for x in args.waves.split(",") if x.strip().isdigit()}
     selected = [j for j in all_jobs if j["wave"] in want_waves]
     batch_name = wg.slugify(args.batch_name or "v5_flat_" + datetime.now().strftime("%Y%m%d_%H%M%S"))

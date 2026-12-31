@@ -578,3 +578,42 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   `scripts/make_realworld2_pairs.py`; rumah = pasangan tipologi dari
   pool foto yang sama, prop = foto/PROPS asli vs putih bersih).
 - Total Supabase sesudah QC: draft 778, ragu 90, approved 40, rejected 33.
+
+## 17. Batch BG-300 cara lama — Chunk 1 (96): patch koridor/kamar BERHASIL, ledakan pintu ganda di teras (31 Des 2026)
+
+- **Riset TSB diterapkan** (`tools/ns_mcp/docs/KB_BG_STYLE.md` sequencer,
+  dibaca sebelum batch): BG wajib ramah bonerig — eye-level frontal,
+  horizon 45–58%, `v_back` 75–81% (plafon ≤15%, lantai bawah 20–23%),
+  daun pintu utuh 44–65% tinggi frame tak terhalangi, lantai tengah
+  lapang untuk karakter, 1 anchor sekelas ekonomi tokoh (jangan
+  upgrade kontrakan jadi cluster), pano walk-and-talk harus aman
+  mirror-tile (tanpa objek ikonik tunggal simetris). Semua sudah
+  sejalan dengan kaidah prompt lama; KB menguatkan khususnya:
+  koridor kos = deretan pintu frontal di dinding belakang, kamar =
+  ranjang horizontal + tanpa jendela luar terang di samping pintu.
+- **Patch sebelum C1:** koridor_kos v4 ditulis ulang frontal horizontal
+  (4 pintu berjarak lega dalam satu baris sejajar dinding, keset,
+  lantai datar — bukan menyusuri lorong) + kamar: lemari dihapus dari
+  prompt, dinding di samping pintu wajib kosong agar daun pintu utuh
+  tak terhalangi (feedback *"letak pintu anomali"*). **Hasil QC: koridor
+  4/4 lolos, kamar 6/6 lolos** — patch terbukti. `sample_v5` diberi
+  flag `--no-props` untuk melewati paired props di wave 4 (batch ini
+  BG-only). `bg_taxonomy.py` (diimpor `worker_generate`) sempat belum
+  ter-upload ke VM → 48 pano pertama taksonominya null; modul sudah
+  di-upload, sisanya terisi otomatis, pano pertama diisi backfill final.
+- **Komposisi C1 (96):** pano_drama waves 1–4 (48) + v4 waves 1–2 (48:
+  teras 12, ruang_tamu 12, perumahan 6, ruko 4, warung 4, koridor 4,
+  kamar 6). **QC: 75 draft, 21 ragu.**
+  - Pano 40 lolos / 8 ragu — gagal khas lama: vista menyusuri jalan/
+    kanal ke titik tengah (#3/#5/#9/#33/#38/#41), tembok putih panjang
+    (#27), sawah kosong mendominasi (#48).
+  - Normal 35 lolos / 13 ragu — **ledakan pintu ganda di teras (7/12
+    gagal: 2–3 daun pintu sefasad)** dan ruang tamu 4/12 (pintu kedua
+    di tepi frame / sepasang daun terbuka), perumahan 2/6 (model
+    membuat dua rumah + tembok penghubung). Rumus lama "one single
+    door" ternyata tidak cukup untuk fasad simetris teras — chunk
+    berikutnya **menghindari pengulangan spec teras/rt v4 wave 1**
+    dan memakai varian v5 (flat) yang terbukti lebih aman; kegagalan
+    pintu ganda tetap disaring QC zoom, bukan diasumsikan bersih.
+    Ruko/warung/koridor/kamar C1 bersih semua.
+- Total Supabase sesudah QC C1: draft 853, ragu 111, approved 40, rejected 33.
