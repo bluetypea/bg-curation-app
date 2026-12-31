@@ -472,3 +472,63 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   Pelajaran: benda tipis/putih kecil di latar putih hilang — beri
   warna kontras atau hindari spec seperti itu.
 - Total Supabase sesudah QC: draft 758, ragu 50, approved 40, rejected 33.
+
+## 15. Riset REAL-WORLD → BG: formula v6 subject-first (31 Des 2026)
+
+- **Riset foto asli:** pool 50+ kandidat Wikimedia Commons + Openverse
+  (script `scripts/fetch_real_refs.py`, `scripts/fetch_bengkel_ref.py`).
+  Query Indonesia mentah hampir selalu nihil/429; yang berhasil:
+  kategori Commons (`cat_houses`, `cat_streetfood`, `cat_markets`) +
+  query Inggris + Openverse. **WAJIB zoom-cek tiap kandidat** — 3
+  lolos saring ternyata bukan Indonesia (trailer makanan Meksiko,
+  pasar Afrika x2) dan dibuang. Foto bengkel baru dapat di retry
+  Openverse terpisah (`bengkel_motor_1.jpg`, Bekasi).
+- **Formula gerobak PROPS (dari 3 file di `TSB_SEQUENCER/PROPS`):**
+  badan kotak kayu/aluminium + etalase kaca depan + kanopi datar/piramida
+  di 4 tiang + 2 roda jari-jari besar + gagang dorong samping + panel
+  nama besar di depan (di BGbank dibuat **blank polos**). Varian
+  `GEROBAK AYAM GEPREK` paling kaya (3/4, wajan, etalase ayam, cabai
+  gantung) tapi versi BG-nya (#32) jatuh jadi kereta sirkus — detail
+  PROPS terlalu padat untuk Klein 4B, versi kotak sederhana (#30 tahu
+  krispi) justru **eksak mirip**. Pelajaran: tiru struktur PROPS yang
+  sederhana, bukan yang paling detail.
+- **FORMULA PROMPT v6 (dari BFL FLUX.2 guide + deAPI Klein guide):**
+  (1) kalimat SUBJEK-material PALING DEPAN (bukan prefix gaya) —
+  Klein/Qwen3 paling memperhatikan kata awal; label gaya 2D ditaruh
+  sesudah subjek. (2) Prosa natural berlapis foreground/midground/
+  background, bukan tag-list. (3) Material bernama spesifik + hex
+  terikat objek (`walls #EDE6D6`, `roof panels #5E93B8`). (4) Kamera
+  ala fotografer: "straight-on front elevation at eye level, slight
+  15-degree side angle, 35mm lens, deep focus". (5) Frasa positif:
+  "completely empty and unoccupied", "blank solid-color signboard,
+  clean and unlettered". (6) Istilah asli (gerobak bakso, warung,
+  angkringan) — encoder multibahasa memahaminya. Tetap: FLAT_TIMES
+  overcast, ground strip bawah ~25%, 1 pintu single-panel utuh.
+  Driver: `colab_worker/sample_realworld.py`, batch
+  `realworld_20261231` (32 percobaan, sesi lama dipakai ulang tanpa
+  setup ulang, 32/32 ±14 menit).
+- **Hasil QC seleksi 20 terbaik (draft) vs 12 ragu:** JUARA mirip:
+  #16 bakso motor (struktur = foto Sanur persis, papan nama diblank),
+  #4 rumah bata belum diplester (≈ foto konstruksi asli), #30 gerobak
+  tahu krispi PROPS (eksak), #7 limasan putih-hijau, #17 batagor,
+  #9 panggung betang, #10 jerami bambu, #28 pasar payung warna.
+  Gagal khas v6 yang harus diingat: **tembok pagar penuh** tetap
+  muncul di #2/#8/#14 walau prompt tak menyebut pagar (kata "house +
+  front terrace" memicu pagar tetangga) → filter QC yang menangkap,
+  bukan prompt; **jendela persegi kosong** #1/#11 (tulis "dark glass
+  windows" eksplisit, jangan andalkan "lattice"); **gerobak jadi
+  profil samping 90°** #15/#22/#31 (frasa "seen straight-on from the
+  front" di kalimat pertama subjek — yang menyelamatkan #16 — wajib
+  untuk gerobak); **lampu angkringan menyala siang** #19 (kata
+  "hanging bulbs" = menyala; hindari di scene siang); **kartun
+  sirkus** #32 (kanopi piramida garis merah-kuning terlalu ramai).
+  Zoom individual WAJIB untuk kandidat borderline — sheet kecil
+  menipu (#11/#27 terlihat lolos di sheet, gagal saat dizoom).
+- **Lembar banding REAL vs AI** (20 terbaik, kiri foto asli/PROPS,
+  kanan AI): `colab_worker/output/report_realworld/pairs_sheet1_top10.jpg`
+  + `pairs_sheet2_top10.jpg` (script `scripts/make_realworld_pairs.py`).
+  Pasangan adaptasi tipologi (bukan subjek identik) ditandai apa
+  adanya di laporan: sate/kopi/es-kelapa/kelontong/ruko/bengkel-kecil
+  adalah transfer struktur gerobak/warung, sesuai permintaan user
+  ("cek gerobak real + PROPS, buatkan versi usaha lainnya").
+- Total Supabase sesudah QC: draft 778, ragu 62, approved 40, rejected 33.
