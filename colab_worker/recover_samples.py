@@ -69,6 +69,11 @@ def main():
             row["workflow_json"] = build_kontext_workflow(
                 prompt=row["prompt"], ref_image_name=row.get("ref_image") or "ref.jpg",
                 seed=row["seed"], filename_prefix=row["batch_name"])
+            try:
+                from bg_taxonomy import enrich_row
+                enrich_row(row)
+            except Exception as exc:
+                print(f"[taxonomy] gagal mengisi kolom taksonomi: {exc}", flush=True)
             sb.insert_asset(row)
             done += 1
             print(f"[ok] dipulihkan: {row['hf_draft_path']}", flush=True)

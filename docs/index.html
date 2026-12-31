@@ -61,6 +61,27 @@
     </nav>
 
     <section class="toolbar" aria-label="Filter galeri">
+      <label class="search-label">Cari
+        <input id="filter-search" type="search" autocomplete="off"
+               placeholder="Nama file, kategori, tema, batch…  ( / )" />
+      </label>
+      <label>Jenis
+        <select id="filter-kind">
+          <option value="">Semua jenis</option>
+          <option value="pano">BG Panjang</option>
+          <option value="normal">BG Normal</option>
+          <option value="prop">Prop</option>
+        </select>
+      </label>
+      <label>Tema
+        <select id="filter-theme"><option value="">Semua tema</option></select>
+      </label>
+      <label id="subtag-label" class="hidden">Sub-tag
+        <select id="filter-subtag"><option value="">Semua sub-tag</option></select>
+      </label>
+      <label>Kategori
+        <select id="filter-category"><option value="">Semua kategori</option></select>
+      </label>
       <label>Status
         <select id="filter-status">
           <option value="">Semua status</option>
@@ -73,9 +94,6 @@
       </label>
       <label>Batch
         <select id="filter-batch"><option value="">Semua batch</option></select>
-      </label>
-      <label>Kategori
-        <select id="filter-category"><option value="">Semua kategori</option></select>
       </label>
       <button id="btn-refresh" type="button" class="btn">↻ Refresh</button>
       <span id="grid-meta" class="muted"></span>
@@ -95,6 +113,8 @@
     <footer class="hint">
       Di grid ada tombol <strong>Reject</strong>/<strong>Approve</strong> langsung di setiap kartu
       (klik lagi untuk membatalkan) dan tombol <strong>Komentar</strong> untuk menulis catatan.
+      Tombol <strong>⬇ 4K</strong> di kartu/modal mengunduh gambar asli 4K dari gudang HF
+      (tetap private, hanya saat Anda sudah login). Tekan <kbd>/</kbd> untuk mencari.
       Shortcut modal: <kbd>A</kbd> approve · <kbd>R</kbd> reject · <kbd>1</kbd>–<kbd>5</kbd> rating ·
       <kbd>←</kbd><kbd>→</kbd> navigasi · <kbd>Esc</kbd> tutup.
       Komentar tersimpan otomatis saat pindah gambar.
@@ -115,7 +135,12 @@
         <div class="modal-side">
           <dl class="meta">
             <div><dt>Status</dt><dd id="m-status">–</dd></div>
+            <div><dt>Jenis</dt><dd id="m-kind">–</dd></div>
+            <div><dt>Tema</dt><dd id="m-theme">–</dd></div>
             <div><dt>Kategori</dt><dd id="m-category">–</dd></div>
+            <div><dt>Sub-tag</dt><dd id="m-subtag">–</dd></div>
+            <div><dt>Waktu</dt><dd id="m-time">–</dd></div>
+            <div><dt>Ukuran</dt><dd id="m-size">–</dd></div>
             <div><dt>Batch</dt><dd id="m-batch">–</dd></div>
             <div><dt>Seed</dt><dd id="m-seed">–</dd></div>
             <div><dt>Model</dt><dd id="m-model">–</dd></div>
@@ -138,6 +163,11 @@
 
           <label class="notes-label" for="m-notes">Komentar untuk agent (pelajaran prompt)</label>
           <textarea id="m-notes" rows="4" placeholder="Contoh: terlalu mirip referensi, view jangan diagonal, pagar jangan menutupi pintu, terlalu gelap, warna terlalu pucat…"></textarea>
+
+          <button id="btn-download" type="button" class="btn btn-download btn-block">
+            ⬇ Download Gambar 4K
+          </button>
+          <p id="download-state" class="save-state"></p>
 
           <div class="modal-actions">
             <button id="btn-reject" type="button" class="btn btn-danger">R — Reject</button>

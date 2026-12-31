@@ -89,6 +89,8 @@ main { padding: 1.1rem; max-width: 1280px; margin: 0 auto; }
 .btn-danger:hover { background: #7a2b31; }
 .btn-ghost { background: transparent; }
 .btn-block { width: 100%; padding: 0.6rem; }
+.btn-download { background: #17603a; border-color: #17603a; color: #fff; font-weight: 700; }
+.btn-download:hover { background: #1d7a4a; border-color: #1d7a4a; }
 
 input, select, textarea {
   background: var(--panel);
@@ -145,6 +147,7 @@ textarea { resize: vertical; }
   margin-bottom: 1rem;
 }
 .toolbar label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); min-width: 170px; flex: 1; max-width: 260px; }
+.toolbar label.search-label { flex: 2 1 280px; max-width: none; }
 .toolbar .btn { flex: 0 0 auto; }
 #grid-meta { margin-left: auto; font-size: 0.9rem; }
 
@@ -166,7 +169,21 @@ textarea { resize: vertical; }
   width: 100%;
 }
 .card:hover { border-color: var(--accent); }
-.card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--panel-2); }
+.card-media { display: block; position: relative; overflow: hidden; background: var(--panel-2); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-media.is-auto img { height: auto; object-fit: contain; }
+.card-download-btn {
+  position: absolute; top: 0.45rem; right: 0.45rem;
+  width: 2rem; height: 2rem; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(10, 18, 24, 0.72); color: #fff;
+  font-size: 1rem; line-height: 1; cursor: pointer;
+}
+.card-download-btn:hover { background: var(--accent-dark); }
+.card-download-btn:disabled { opacity: 0.55; cursor: default; }
+@media (min-width: 920px) {
+  .card.is-pano { grid-column: span 2; }
+}
 .card-body { padding: 0.6rem 0.75rem 0.75rem; display: flex; flex-direction: column; gap: 0.3rem; }
 .card-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 .card-name { font-size: 0.82rem; word-break: break-all; color: var(--muted); }
@@ -190,6 +207,17 @@ textarea { resize: vertical; }
 .badge[data-status="rejected"] { border-color: var(--red); color: var(--red); }
 .badge[data-status="promoted"] { border-color: var(--violet); color: var(--violet); }
 .badge[data-status="ragu"] { border-color: var(--amber); color: var(--amber); border-style: dashed; }
+
+.badge-kind {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+  border-radius: 999px; padding: 0.15rem 0.55rem;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+  white-space: nowrap;
+}
+.badge-kind[data-kind="pano"] { border-color: var(--violet); color: var(--violet); }
+.badge-kind[data-kind="normal"] { border-color: var(--accent); color: var(--accent); }
+.badge-kind[data-kind="prop"] { border-color: var(--amber); color: var(--amber); }
+.card-sub { font-size: 0.78rem; color: var(--muted); }
 
 .pagination {
   display: flex;

@@ -312,6 +312,13 @@ class BatchUploader(threading.Thread):
         self._batch = []
 
     def add(self, job):
+        # Isi kolom taksonomi (kind/theme/subtag/waktu/ukuran) bila belum ada,
+        # supaya semua script yang lewat BatchUploader otomatis terisi.
+        try:
+            from bg_taxonomy import enrich_row
+            enrich_row(job["row"])
+        except Exception as exc:  # jangan gagalkan generate gara-gara taksonomi
+            print(f"[taxonomy] gagal mengisi kolom taksonomi: {exc}", flush=True)
         self.q.put(job)
 
     def finish(self):
