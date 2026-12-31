@@ -617,3 +617,34 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
     pintu ganda tetap disaring QC zoom, bukan diasumsikan bersih.
     Ruko/warung/koridor/kamar C1 bersih semua.
 - Total Supabase sesudah QC C1: draft 853, ragu 111, approved 40, rejected 33.
+
+## 18. BG-300 Chunk 2 (100): taman v4 semua berpagar, kantor/kafe v4 pintu tepi ganda; spec flat v5 jauh lebih bersih (31 Des 2026)
+
+- **Komposisi C2 (100):** pano_drama waves 5–8 (48) + v4 wave 3 (24:
+  dapur 6, halaman 4, taman 4, kantor 5, kafe 5) + v5 wave 3 (16:
+  kantor/rt/teras/kafe/dapur flat) + v5 wave 1 pano wf01 (12).
+  **QC: 84 draft, 16 ragu** (pano 43/5, v4w3 16/8, v5w3 15/1,
+  v5pano 10/2).
+- **Pelajaran antar-driver (penting untuk C3):**
+  (a) **Taman v4 gagal total 4/4** — semuanya pagar tembok hijau +
+  gerbang menutup depan (model membaca "taman_warga" sebagai taman
+  berpagar). Spec taman di v5 wave 4 adalah versi yang sudah
+  diperbaiki user (rumput/bunga/pohon/lampu, TANPA tembok) → dipakai
+  di C3 sebagai pembanding langsung.
+  (b) **Kantor/kafe v4 (TIMES) sering pintu kedua di tepi frame**
+  (4 gagal), sedangkan **kantor/kafe/ruang-tamu/teras v5 flat
+  nyaris bersih** (15/16, satu-satunya gagal sepasang daun pintu
+  ruang tamu). Kesimpulan: spec interior flat-overcast v5 lebih
+  aman daripada v4 untuk ruangan — C3 mengulang v5, bukan v4 w1.
+  (c) Vista pano tersisa hanya pada spec yang deskripsinya memang
+  berpusat pada kanal/jalur tengah (sungai kota, taman jogging,
+  jalan tanah) — wording kanal/jalur-tengah mengundang vista
+  simetris; spec strip bangunan permukiman selalu lolos.
+- **Operasional:** sesi Colab mati di tengah pemantauan C2-pano,
+  tetapi VM sempat menyelesaikan upload 48/48 sebelum mati —
+  verifikasi hitungan per `batch_name` di Supabase yang menyelamatkan
+  (jangan dobel-launch). Thumbnail QC yang hilang bersama VM dapat
+  diambil dari bucket Supabase `thumbnails` (kunci = `thumb_path`):
+  script `scripts/fetch_thumbs_bucket.py` sekarang disimpan di repo
+  dan dipakai untuk semua QC chunk berikutnya.
+- Total Supabase sesudah QC C2: draft 937, ragu 127, approved 40, rejected 33.
