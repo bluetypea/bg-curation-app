@@ -22,6 +22,7 @@ NORMAL_THEME = {
     "pos_ronda": "Jalan, Kampung & Warga",
     "taman_warga": "Jalan, Kampung & Warga",
     "perumahan": "Perumahan & Teras",
+    "kontrakan": "Perumahan & Teras",
     "teras_depan": "Perumahan & Teras",
     "halaman_belakang": "Perumahan & Teras",
     "ruko": "Komersial",

@@ -111,6 +111,28 @@ ANCH_PANO = [
 ]
 
 
+def pano_surface_v4(tag):
+    """Permukaan strip pano harus cocok dengan adegan (instruksi user 1 Jan
+    2027): sawah/desa = jalan tanah, kota/perumahan = aspal, gang = paving,
+    jogging = paving track. Bukan semua aspal/paving."""
+    t = tag.lower()
+    if any(k in t for k in ("sawah", "desa_sore", "desa_bukit", "kebun", "sawit")):
+        return ("packed-earth dirt lane (jalan tanah desa, bukan aspal) "
+                "running horizontally across the entire bottom")
+    if "desa_asri" in t:
+        return ("clean light-grey concrete-paved village lane (jalan cor desa, "
+                "bukan aspal hitam) running horizontally across the entire bottom")
+    if any(k in t for k in ("gang", "pinggir_sekolah", "pinggir_masjid")):
+        return ("stone-paved / concrete lane (paving blok) running horizontally "
+                "across the entire bottom")
+    if "jogging" in t:
+        return ("flat paving jogging path running horizontally across the entire bottom")
+    if "jalan_jembatan" in t:
+        return ("paved canal-side walkway running horizontally across the entire bottom")
+    return ("clean asphalt roadway with paving sidewalk, running horizontally "
+            "across the entire bottom — ground surface matching this town scene")
+
+
 def build_jobs(seed_base=840000, lighting="flat"):
     tbank = FLAT_TIMES if lighting == "flat" else TIMES
     jobs = []
@@ -149,7 +171,10 @@ def build_jobs(seed_base=840000, lighting="flat"):
             f"shallow veranda raised one concrete step above empty ground, the house front wall "
             f"and entry door directly behind the veranda (a house veranda, never an empty carport "
             f"bay). On the {dside} side stands one large clearly framed brown wooden single-leaf "
-            f"entry door (~50% frame height) with handle and light switch plate. The {oside} side "
+            f"entry door (~50% frame height) with handle and light switch plate, standing "
+            f"DIRECTLY UNDER the projecting porch roof/awning so the awning shades the doorway "
+            f"(the door is centered beneath the porch cover — never a detached central canopy "
+            f"projecting over empty wall while the door sits uncovered off to the side). The {oside} side "
             f"has only {other_desc}. Spacious OPEN surroundings: wide yard with glimpses of "
             f"neighboring rooftops and leafy green trees at the far left and right edges (never a "
             f"narrow yard squeezed shut between tall blank side walls). Open unobstructed porch "
@@ -179,7 +204,10 @@ def build_jobs(seed_base=840000, lighting="flat"):
             f"interior (thin plain ceiling ~12% top, baseboard LOW at ~79% leaving ~21% completely "
             f"empty flat {floor_desc} across bottom). {wall}. Pushed flat against the back wall "
             f"sits a {sofa} facing straight toward the camera (nothing beside the sofa armrests, "
-            f"clean open walls around sofa, clear uncluttered corners). On the {dside} side of the "
+            f"clean open walls around sofa, clear uncluttered corners; the seat cushions and the "
+            f"floor directly in front of every seat are COMPLETELY CLEAR and unobstructed — no "
+            f"coffee table, tray, plant, cabinet or any object standing in front of, on, or "
+            f"overlapping the sofa seats). On the {dside} side of the "
             f"back wall stands one large ordinary wooden panel entry door (~52% frame height, "
             f"clear rectangular frame, light switch beside it). A single modest curtained window "
             f"opens on the far {wside} side wall edge. Back-wall decor: {decor}. Wide open empty "
@@ -205,8 +233,10 @@ def build_jobs(seed_base=840000, lighting="flat"):
             f"lawn around it (no front fence or gate): {wall}, {roof}. On the {dside} sits a "
             f"small covered front porch framing one single brown wooden entry door with stepping "
             f"stones leading straight to it. The {oside} facade is continuous masonry featuring "
-            f"only a {other}. Leafy tropical shade tree far at the outer edge, flat empty ground "
-            f"strip across bottom ~23%. {TIMES[tl]}. {NO_PEOPLE}"
+            f"only a {other}. Small green shrubs, grass tufts and potted plants along BOTH side "
+            f"edges of the facade (never a tall blank side wall closing the frame), leafy tropical "
+            f"shade tree far at the outer edge, flat empty ground strip across bottom ~23%. "
+            f"{TIMES[tl]}. {NO_PEOPLE}"
         )
         add(2, ANCH_OUT[i % len(ANCH_OUT)], "perumahan", tl, "normal", 1280, 720, prompt)
 
@@ -258,10 +288,13 @@ def build_jobs(seed_base=840000, lighting="flat"):
             f"{STYLE_FOLLOW}Strict medium-tight 16:9 straight-on eye-level FRONTAL view of an "
             f"Indonesian {title} facing a FLAT BACK WALL straight-on (camera directly in front "
             f"of the wall in a wide horizontal composition, NOT looking along a corridor, NO "
-            f"one-point perspective down a hallway): {detail}. Across the back wall stand FOUR "
-            f"closed room doors spaced widely and evenly apart in one horizontal row (each door "
-            f"~52% frame height with a full clear rectangular frame completely visible and "
-            f"unobstructed, small doormat in front of each), separated by wide bare wall panels. "
+            f"one-point perspective down a hallway): {detail}. The corridor wall is WIDE and "
+            f"roomy like a long background canvas, NEVER cramped: only THREE closed room doors "
+            f"in one horizontal row, each door spaced VERY widely apart with broad bare wall "
+            f"panels between them (each room bay generously wide, doors occupying only a small "
+            f"fraction of the total width, no tight/squeezed spacing). Each door ~52% frame "
+            f"height with a full clear rectangular frame completely visible and unobstructed, "
+            f"small doormat in front of each. "
             f"Thin ceiling or canopy strip above (~12% top). Flat empty tiled walkway floor "
             f"across the bottom ~25% where characters can stand. {FLAT_TIMES[tl]}. {NO_PEOPLE}"
         )
@@ -450,7 +483,7 @@ def build_jobs(seed_base=840000, lighting="flat"):
         ("pano_kota_ruko", "contemporary semi-urban Indonesian main street with asymmetric pastel 2-story ruko shophouses, neat paving sidewalk, slim streetlights, shade trees, overhead cables", "pagi"),
         ("pano_kota_minimarket", "modern Indonesian town avenue with low commercial buildings, blank convenience-store awnings (zero text), small bank-style clean facade, roadside shade trees, tidy curb", "siang"),
         ("pano_kota_trotoar", "quiet late-afternoon Indonesian city neighborhood street with 2-story townhouses, coffee-shop storefront awning (blank sign), yellow-black curb, leafy angsana trees", "sore"),
-        ("pano_kota_halte", "straight flat Indonesian urban roadside featuring a simple minimalist blank bus shelter edge, modern plastered walls, bougainvillea shrubs, utility poles, wide sidewalk", "siang"),
+        ("pano_kota_halte", "straight flat Indonesian urban roadside seen from directly across the street: a continuous row of modest pastel houses side by side filling the whole width, mature shade trees between the houses, utility poles, bougainvillea shrubs at the house fronts, wide clean sidewalk", "siang"),
         # 4 Perumahan Kekinian
         ("pano_perum_minimalis", "modern Indonesian suburban cluster street with varied asymmetric 1-to-2-story minimalist homes (warm cream, light grey, sage, terracotta), flat modern roofs, ketapang trees, low open lawns", "siang"),
         ("pano_perum_tropis", "contemporary tropical Indonesian residential street with pitched clay-tile modern homes, pale neutral walls, slim palm trees, tidy sidewalk curb, morning sun", "pagi"),
@@ -458,7 +491,7 @@ def build_jobs(seed_base=840000, lighting="flat"):
         ("pano_perum_asri", "spacious new Indonesian housing street lined with alternating 1-story modest modern houses, low grass verges, young shade trees spaced unevenly, clear bright sky", "pagi"),
         # 4 Desa / Kampung Asri Terkini
         ("pano_desa_asri", "lush modern-day Indonesian village road with varied modest homes (terracotta clay tiles and partial zinc overhangs), faded cream/ochre/sage walls, banana and mango trees, concrete drain ditch, utility poles", "pagi"),
-        ("pano_desa_sawah", "peaceful Indonesian rural-edge road: scattered modest kampung homes on left and right with glimpses of bright green rice paddies (sawah) between houses, palm and banana trees, simple village utility poles", "siang"),
+        ("pano_desa_sawah", "peaceful Indonesian rural-edge packed-earth dirt lane between rice paddies: scattered modest kampung homes on left and right with glimpses of bright green rice paddies (sawah) between houses, palm and banana trees, simple village utility poles", "siang"),
         ("pano_desa_sore", "warm golden afternoon Indonesian village lane with humble plastered houses, terracotta roofs, mossy low brick walls, lush tropical foliage, sagging overhead power lines", "sore"),
         ("pano_desa_bukit", "calm bright Indonesian countryside roadside with neat modest village houses, corrugated roofs mixed with clay tiles, faint green distant hills beyond rooftops, lush mango trees", "pagi"),
         # 4 Deretan Warung & Kios Rakyat
@@ -482,10 +515,46 @@ def build_jobs(seed_base=840000, lighting="flat"):
             f"{STYLE_FOLLOW}Ultra-wide 2.5:1 straight-on eye-level horizontal side-view strip "
             f"of an asymmetric {desc}. One continuous level horizon across the entire width, "
             f"sharp consistent detail from far left edge to far right edge. Flat straight empty "
-            f"paved road/path running horizontally across the entire bottom ~28-30% foreground. "
+            f"{pano_surface_v4(tag)} ~28-30% foreground — the ground must match the scene "
             f"{TIMES[tl]}. {NO_PEOPLE} NO vehicles, NO parked motorcycles."
         )
         add(5, ANCH_PANO[i % len(ANCH_PANO)], "jalan_panjang", tl, "pano", 1920, 768, prompt, pair_key=tag)
+
+    # ==================================================================
+    # WAVE 6 (24): KONTRAKAN DARI DEPAN (16:9 normal, kategori "kontrakan")
+    #   Ditambahkan 1 Jan 2027 setelah user mengeluh: kategori kontrakan = 0 baris,
+    #   kontrakan selama ini hanya muncul sebagai anchor teras, koridor kos,
+    #   dan 2 strip pano. Di sini kontrakan dari depan (FRONT view) dengan
+    #   unit petak yang terbaca jelas satu per satu.
+    # ==================================================================
+    kontrakan_specs = [
+        ("FOUR", "weathered muted sage-green plaster, faded paint patches", "shared corrugated zinc roofline on slim timber posts", "scattered clay pots and a small shoe rack tucked at the far edges only", "pagi"),
+        ("THREE", "warm cream stucco with red-brick lower trim", "one continuous terracotta clay-tile roof with wide eaves over all units", "a wooden bench and potted fern at the far left corner only", "siang"),
+        ("FOUR", "pale dusty-blue painted plaster with white door trim", "low grey zinc lean-to roof shared across the row", "small doormats and a water bucket beside one door only", "pagi"),
+        ("THREE", "faded peach-cream rental walls, humid stain at the base", "aged clay-tile roof, slight uneven heights per unit", "stacked plastic stools tucked against the far right wall only", "siang"),
+        ("FOUR", "clean matte light-grey modern plaster", "flat dark-grey concrete roof slab with slim front canopy over the doors", "young potted plants at the outer unit edges only", "sore"),
+        ("THREE", "humble olive-tan kontrakan plaster, exposed brick corner", "rustic clay-tile porch roof on sturdy brown timber beams", "a bicycle-free empty terrace, only a broom leaning at the far corner", "pagi"),
+        ("FOUR", "soft ivory-yellow weathered plaster", "corrugated metal eaves, each unit's eave at a slightly different height", "laundry hook rail empty above one terrace only, nothing blocking doors", "siang"),
+        ("THREE", "muted terracotta-beige village plaster", "classic pitched clay-tile roof shared by the whole row", "small barred windows with tied curtains, garden shrubs at far edges only", "sore"),
+        ("FOUR", "pale mint-grey painted walls with damp lower band", "slim brown timber veranda awning with clay tiles over every door", "simple wooden stools tucked under eaves at the far side only", "pagi"),
+        ("THREE", "warm off-white minimalist plaster with grey lower trim", "low-pitched dark clay-tile roof, open yard and sky strip above roofline", "tall narrow windows with rolled blinds, one monstera pot at far right only", "siang"),
+        ("FOUR", "weathered warm-grey rental plaster, patchy repaint", "mixed zinc-and-tile shared roofline, utility meter boxes on the wall", "doormats, sandals neatly at door sides only, never in front of doors", "pagi"),
+        ("THREE", "soft mustard-ochre age-patina plaster", "pitched terracotta roof with exposed timber ends", "small louvred windows, hanging plant at the far corner only", "sore"),
+    ]
+    for i, (units, wall, roof, edge_detail, tl) in enumerate(kontrakan_specs):
+        prompt = (
+            f"{STYLE_FOLLOW}Wide straight-on eye-level FRONT view (16:9) from directly across "
+            f"the narrow lane of a humble Indonesian kontrakan petak row (rental units house, "
+            f"action-stage framing, no front fence or gate): {units} small rental units side by "
+            f"side filling the width, each unit bay generously wide and clearly its own petak, "
+            f"{wall}, {roof}. EVERY unit clearly reads separately: one single-leaf wooden door "
+            f"with a full clear rectangular frame (completely unobstructed, doormat at its own "
+            f"step) plus one small window beside it, one small raised terrace step in front "
+            f"of each unit. Everyday details only at the far outer edges: {edge_detail} — nothing "
+            f"standing in front of or blocking any door. Flat empty paved lane strip across "
+            f"bottom ~25% where characters can stand. {TIMES[tl]}. {NO_PEOPLE}"
+        )
+        add(6, "TERAS_DEPAN_RUMAH_KONTRAKAN.jpg", "kontrakan", tl, "normal", 1280, 720, prompt)
 
     # Use selected lighting bank (flat overcast removes harsh window shadows!)
     for _j in jobs:

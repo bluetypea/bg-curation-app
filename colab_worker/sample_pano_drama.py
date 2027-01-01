@@ -38,8 +38,8 @@ import worker_generate as wg  # noqa: E402
 # (tag, deskripsi strip sideways) — 96 adegan bangunan drama Indonesia.
 SPECS = [
     # ---- Wave 1: kampung & hunian padat ----
-    ("gang_kampung_padat", "dense Indonesian kampung alley side strip: snug 1-to-2-story houses with varied muted pastel plaster walls, tiny porch eaves, potted plants along the narrow paved lane, overhead power cables, concrete drain covers"),
-    ("kontrakan_petak_deret", "straight row of humble Indonesian petak rental units side by side: each small unit with its own plain door and small window, varied faded paint colors, thin shared roofline, doormats and simple benches in front"),
+    ("gang_kampung_padat", "dense Indonesian kampung street SIDE ELEVATION seen from directly across the street: a continuous row of snug 1-to-2-story houses with varied muted pastel plaster walls side by side filling the whole width, tiny porch eaves, potted plants at the house fronts, overhead power cables above the roofs, the paved lane running horizontally as a thin strip along the bottom"),
+    ("kontrakan_petak_deret", "straight row of humble Indonesian petak rental units side by side seen straight-on from directly across the lane: narrow equal-width units, EACH unit clearly its own petak with one single-leaf wooden door (clear frame, unobstructed, doormat at its step) and one small curtained window, varied faded paint colors per unit, one thin shared corrugated roofline across the whole row, small blank number plates beside the doors, tiny terrace steps in front of each unit"),
     ("gang_sempit_jemuran", "narrow Indonesian urban alley between tall kampung house walls seen from the side: hanging laundry lines stretched overhead between buildings, varied weathered pastel walls, small windows, stone-paved lane"),
     ("kampung_rumah_kayu", "older Indonesian village lane of wooden plank houses with weathered brown timber walls and clay-tile roofs, mango and banana trees between homes, low brick garden edges"),
     ("kampung_tepi_kali", "Indonesian kampung lane along a narrow concrete irrigation canal: modest houses with varied pastel walls behind the canal path, small plank bridges, banana trees, utility poles"),
@@ -65,7 +65,7 @@ SPECS = [
     ("gudang_kecil_kawasan", "row of low Indonesian light-industry warehouse sheds: wide rolling doors in varied faded colors, loading terraces with stacked crates and sacks, blank walls, utility poles"),
     # ---- Wave 3: layanan publik ----
     ("sekolah_negeri", "long low Indonesian public elementary school building behind a low fence with iron-bar openings: tiled pitched roof, rows of classroom windows and doors, green courtyard trees visible through the fence, tall flagpole without any flag"),
-    ("sekolah_lapangan", "Indonesian junior high school side strip: long classroom block with rows of doors and windows, painted court lines on the empty yard in front, shade trees along the fence"),
+    ("sekolah_lapangan", "Indonesian junior high school SIDE ELEVATION strip seen from directly across the yard: one long two-story classroom block filling the whole width side by side with smaller school annex buildings, neat rows of doors and windows along the facades, shade trees in front of the buildings, flat paved yard strip along the bottom"),
     ("masjid_kampung_halaman", "Indonesian village mosque compound edge: white prayer hall with tiered tile roof and soft dome silhouette behind palm trees, ablution annex, low courtyard wall with gate opening, plain signless facade"),
     ("gereja_kampung_kecil", "small humble Indonesian village church building at the lane end: simple whitewashed walls, steep tile roof with a small plain cross finial, arched windows, frangipani trees around a tidy yard"),
     ("puskesmas_kecil", "small Indonesian puskesmas community clinic: clean white-and-green low building with glass front, blank signboard panel, tiled waiting terrace kept completely empty, young shade trees"),
@@ -77,25 +77,25 @@ SPECS = [
     ("halte_terminal_angkot", "small Indonesian angkot terminal shelter row at the roadside: simple open shelters with bench rows kept empty, blank signboards, depot shed behind, wide empty asphalt apron"),
     ("perpustakaan_kelurahan", "modest Indonesian kelurahan office and library strip: low cream building with glass front and book shelves visible, blank notice board, small paved yard with ketapang trees"),
     # ---- Wave 4: alam-tepi & perumahan baru ----
-    ("jalan_sawah_berundak", "Indonesian rural road beside gentle terraced rice paddies: scattered modest homes with clay-tile roofs among bright green terraces, palm trees and simple utility poles"),
+    ("jalan_sawah_berundak", "Indonesian rural packed-earth dirt lane beside gentle terraced rice paddies: scattered modest homes with clay-tile roofs among bright green terraces, palm trees and simple utility poles, the dirt track along the paddy edge"),
     ("jembatan_kali_kecil", "small Indonesian village road crossing a canal on a low concrete bridge with slim railings: houses with varied pastel walls on both banks, banana groves, calm water below the bridge line"),
     ("pantai_kampung_nelayan", "Indonesian fishing-village shore strip: simple painted houses among coconut palms facing a sandy beach band, empty drying-net poles on the sand, calm sea horizon behind the rooftops"),
     ("jalan_kebun_pisang", "Indonesian village lane through banana groves: modest plastered homes spaced between dense banana plantings, packed-earth lane, papaya trees and simple wooden fences set back"),
-    ("jalan_hutan_bambu", "quiet Indonesian village road bordered by dense bamboo forest: tall bamboo culms standing at both edges, a few modest houses with tile roofs tucked between groves, leafy shade over the lane"),
-    ("desa_kaki_bukit", "Indonesian countryside lane at the foot of green hills: neat modest houses with mixed clay-tile and zinc roofs, mango trees, faint layered hills rising behind the rooftops"),
+    ("jalan_hutan_bambu", "Indonesian village edge seen from directly across a narrow lane: a continuous side row of modest tile-roof houses with dense bamboo groves rising behind and between the houses, tall bamboo culms filling the background, leafy shade trees at the house fronts"),
+    ("desa_kaki_bukit", "Indonesian countryside packed-earth dirt lane at the foot of green hills: neat modest houses with mixed clay-tile and zinc roofs, mango trees, faint layered hills rising behind the rooftops"),
     ("danau_rumah_kayu", "Indonesian lakeside village strip: wooden plank houses on the grassy shore with tile roofs, calm lake surface band behind them, banana trees and a small empty plank jetty"),
     ("kebun_teh_dataran_tinggi", "Indonesian highland village road beside manicured tea hedges: modest colorful houses with corrugated roofs, rows of tea bushes stretching behind the lane, soft misty hills"),
     ("kanal_kota_tanggul", "Indonesian urban canal embankment strip: wide paved walkway with slim concrete railing, calm canal water, mid-rise apartment blocks and trees on the far bank"),
     ("boulevard_angsana_kota", "wide Indonesian city boulevard side strip: flat asphalt with paved sidewalks, continuous rows of leafy angsana trees, low modern houses and small shops behind the tree line"),
     ("cluster_perumahan_baru", "new Indonesian housing cluster street: rows of varied minimalist one-to-two-story homes in cream, grey, sage and terracotta, flat modern roofs, young ketapang trees and neat lawns"),
-    ("sawah_muda_rumahjarang", "vast young green rice field beside a quiet village road: a few modest homes spaced far apart among the paddies, coconut palms, irrigation ditch with simple plank crossings"),
+    ("sawah_muda_rumahjarang", "vast young green rice field beside a quiet packed-earth village dirt lane: a few modest homes spaced far apart among the paddies, coconut palms, irrigation ditch with simple plank crossings"),
     # ---- Wave 5: kota ----
     ("jalan_raya_ruko_campur", "busy Indonesian main-road strip: mixed two-to-three-story shophouses and small offices with varied blank facades, continuous awnings, shade trees and wide sidewalks, completely empty roadway"),
     ("rusunawa_panjang_kota", "long Indonesian rusunawa apartment slab seen from the side: repetitive open balconies with hanging laundry, varied pastel unit panels, ground-floor community doors, empty concrete plaza in front"),
     ("flat_sederhana_deret", "row of simple Indonesian walk-up flats: external staircases and balcony railings facing the street, small ground-floor doors, varied faded paint, potted plants on the balconies"),
     ("plaza_pertokoan_kecil", "small Indonesian neighborhood shopping plaza strip: low modern retail buildings with wide blank glass fronts and awnings, empty paved terrace kept clear, ornamental shrubs and young trees"),
     ("jalan_kampus", "Indonesian university-area street: low faculty buildings and student boarding houses behind leafy trees, blank signboards, empty sidewalks and a calm asphalt lane"),
-    ("sungai_kota_apartemen", "Indonesian urban riverbank strip: paved embankment walkway with railings, mid-rise apartment blocks across the calm river, dense green trees along both banks"),
+    ("sungai_kota_apartemen", "Indonesian urban riverbank SIDE ELEVATION seen straight across the water: a continuous row of mid-rise apartment blocks and low shops along the far bank filling the whole width, dense green trees in front of the buildings, the calm river as a horizontal band across the middle, a railing embankment running horizontally across the foreground"),
     ("rel_kampung_kota", "Indonesian kampung houses lining a railway edge: modest varied homes set back from the tracks, gravel ballast and rails crossing the bottom strip, banana trees between the houses"),
     ("pasar_induk_tepi", "Indonesian wholesale market edge: long low market halls with wide loading terraces stacked with empty crates, blank walls, striped awnings and completely empty asphalt frontage"),
     ("kos_mahasiswa_deret", "row of Indonesian student boarding houses near a campus gate: varied two-story buildings with rows of small windows and doors, small blank signboards, shade trees and neat sidewalks"),
@@ -106,13 +106,13 @@ SPECS = [
     ("desa_bata_merah", "Indonesian village lane of exposed red-brick houses: varied brick tones and clay-tile roofs, wooden doors and windows, banana trees and brick garden edges"),
     ("desa_rumah_joglo", "Javanese-Indonesian village row of houses with tall pitched clay-tile roofs and wooden verandas: carved timber posts, packed-earth yards, mango trees between the homes"),
     ("nelayan_rumah_papan", "Indonesian fishing hamlet of wooden-board houses on sandy ground: painted plank walls, tile and zinc roofs, empty drying-net poles and coconut palms, sea glimpsed behind the rooftops"),
-    ("desa_hutan_jati", "Indonesian village road at the edge of a teak plantation: rows of tall slender teak trunks behind modest plastered homes, dry leaf-strewn yard edges, simple fences set back"),
-    ("sawah_menguning", "Indonesian harvest-time village strip: golden ripe rice fields beside the road, a few modest homes with tile roofs among coconut palms, simple irrigation channels"),
+    ("desa_hutan_jati", "Indonesian village packed-earth plantation road at the edge of a teak plantation: rows of tall slender teak trunks behind modest plastered homes, dry leaf-strewn yard edges, simple fences set back"),
+    ("sawah_menguning", "Indonesian harvest-time village strip: golden ripe rice fields beside a packed-earth dirt lane, a few modest homes with tile roofs among coconut palms, simple irrigation channels"),
     ("sungai_dermaga_kayu", "Indonesian river village strip: wooden plank houses along the bank, a small empty plank jetty, calm river band in front of the homes, banana groves behind"),
     ("warung_desa_jalan_tanah", "humble Indonesian village warungs along a packed-earth road: plywood stalls with zinc canopies and glass cases, banana trees beside the stalls, completely empty dirt lane"),
     ("sekolah_desa_tanah", "Indonesian rural elementary school: simple long classroom building with tile roof behind a low fence, bare dirt schoolyard kept empty, frangipani trees and village houses beyond"),
-    ("masjid_tepi_sawah", "Indonesian village mosque at the paddy edge: small white prayer hall with tiered roof among palm trees, bright green rice fields stretching beside the lane, modest homes nearby"),
-    ("rumah_kebun_kopi", "Indonesian highland coffee-garden village: modest houses among dark coffee bushes and shade trees, misty green hills behind the rooftops, narrow paved lane"),
+    ("masjid_tepi_sawah", "Indonesian village mosque at the paddy edge: small white prayer hall with tiered roof among palm trees, bright green rice fields stretching beside the packed-earth dirt lane, modest homes nearby"),
+    ("rumah_kebun_kopi", "Indonesian highland coffee-garden village: modest houses among dark coffee bushes and shade trees, misty green hills behind the rooftops, narrow packed-earth plantation dirt lane"),
     ("tambak_pesisir", "Indonesian coastal fishpond village strip: brackish pond rectangles beside the lane, simple stilt houses among mangrove clumps, coconut palms and a flat sea horizon far behind"),
     ("kampung_batu_kali", "Indonesian hillside village of stone-and-plaster houses along a rocky stream: stepped retaining walls, small plank bridges, dense tropical foliage behind the homes"),
     # ---- Wave 7: modern & fasilitas ----
@@ -134,7 +134,7 @@ SPECS = [
     ("penginapan_danau_pegunungan", "Indonesian mountain-lake lodge row: wooden cottages with steep roofs among pine trees on the shore, misty lake surface behind, empty plank walkways"),
     ("warung_ikan_pantai", "Indonesian beachside grilled-fish stall row: open stalls with zinc roofs facing the sand, empty wooden bench rows kept clear, coconut palms and calm sea behind"),
     ("muara_kampung_air", "Indonesian estuary village strip: stilt and board houses along the brackish channel, mangrove clumps, small plank walkways kept empty, flat water bands between the homes"),
-    ("kebun_karet_desa", "Indonesian village road beside a rubber plantation: straight rows of slender rubber trunks behind modest homes, leaf-littered ground edges, simple fences set back"),
+    ("kebun_sawit_desa", "Indonesian village road beside an oil-palm plantation: straight rows of mature oil-palm trunks with dense frond canopy behind modest homes, leaf-littered ground edges, simple fences set back, packed-earth plantation track along the bottom"),
     ("kelapa_pesisir", "Indonesian coconut-grove coastal village: tall coconut palms over simple painted houses, sandy yard edges, fishing-hamlet lanes and a pale sea horizon"),
     ("terminal_kecil_antar_kota", "small Indonesian intercity bus terminal edge: long open shelter with empty bench rows, one blank destination board, low terminal office behind, completely empty asphalt apron"),
     ("got_besar_kota", "Indonesian urban kampung along a wide concrete drainage canal: modest varied houses on the far bank, pedestrian plank crossings kept empty, laundry lines above the rear yards"),
@@ -145,17 +145,70 @@ SPECS = [
 assert len(SPECS) == 96, len(SPECS)
 
 
+def pano_surface(tag, desc):
+    """Surface strip karakter berjalan HARUS cocok dengan suasana adegan:
+    kota = aspal, gang/kampung = paving/cor, sawah/kebun/desa = jalan tanah,
+    pantai = pasir/tanah pantai. Tidak semua jadi aspal."""
+    t = tag.lower()
+    if any(k in t for k in ("sawah", "kebun_sawit", "kebun_kopi", "rumah_kebun",
+                            "kebun_teh", "bambu", "pisang", "hutan_jati", "sawah_muda",
+                            "sawah_menguning")):
+        return ("packed-earth dirt lane / plantation track (tanah padat, bukan aspal) "
+                "running horizontally along the bottom")
+    if "pantai" in t or "nelayan" in t or "tambak" in t or "kelapa_pesisir" in t:
+        return ("sandy packed-earth shore path (pasir padat) "
+                "running horizontally along the bottom")
+    if any(k in t for k in ("danau", "sungai_dermaga", "muara", "tebing_sungai",
+                            "penginapan_danau")):
+        return ("packed-earth shore/bank path beside the water "
+                "running horizontally along the bottom")
+    if t.startswith("desa_") or "jalan_sawah" in t or "masjid_tepi_sawah" in t or "sekolah_desa" in t:
+        return ("packed-earth dirt village lane (jalan tanah desa, bukan aspal) "
+                "running horizontally along the bottom")
+    if "warung_desa" in t or "jalan_tanah" in t:
+        return ("packed-earth dirt village lane (jalan tanah, bukan aspal) "
+                "running horizontally along the bottom")
+    if any(k in t for k in ("desa_bata", "desa_rumah", "desa_kaki", "kampung_")) and "gang" not in t:
+        return ("packed-earth village lane with worn concrete patches "
+                "running horizontally along the bottom")
+    if any(k in t for k in ("jogging", "taman_kota", "alun_alun")):
+        return ("flat paving walkway / jogging path running horizontally along the bottom")
+    if any(k in t for k in ("gang", "kontrakan", "kos_", "rusunawa", "warung_desa",
+                            "toko_kelontong", "sekolah", "puskesmas", "balai_warga",
+                            "masjid", "gereja", "perpustakaan", "klinik")):
+        return ("stone-paved / concrete lane or yard strip (paving blok / jalan cor, "
+                "bukan aspal hitam) running horizontally along the bottom")
+    if any(k in t for k in ("sungai_kota", "kanal_kota", "got_besar")):
+        return ("paved embankment walkway running horizontally across the foreground")
+    if any(k in t for k in ("stasiun", "terminal")):
+        return ("empty concrete platform / apron running horizontally along the bottom")
+    if any(k in t for k in ("rel_", "jalan_rel")):
+        return ("gravel railway-side strip running horizontally along the bottom")
+    if any(k in t for k in ("ruko", "pasar", "minimarket", "apotek", "kafe", "konter",
+                            "gudang", "kantor", "plaza", "kampus", "perkantoran",
+                            "cluster", "townhouse", "perumahan", "gedung", "bengkel",
+                            "toko_", "lahan_kosong", "sentra_kuliner", "kios_jasa",
+                            "boulevard", "jalan_raya")):
+        return ("clean asphalt roadway with a paving sidewalk strip in front of the buildings, "
+                "running horizontally along the bottom")
+    return ("flat empty ground strip matching this scene (dirt track in countryside, "
+            "paving in a kampung lane, asphalt only in town) along the bottom")
+
+
 def build_jobs(seed_base=3300000):
     jobs = []
     times = ["pagi", "siang", "sore"]
     for i, (tag, desc) in enumerate(SPECS, start=1):
         tl = times[(i - 1) % 3]
+        surface = pano_surface(tag, desc)
         prompt = (
             f"{STYLE_FOLLOW}Ultra-wide 2.5:1 straight-on eye-level horizontal side-view strip "
             f"of a continuous asymmetric {desc}. One continuous level horizon across the entire "
             f"width, sharp consistent detail left to right, varied building heights and colors "
-            f"with no repeated identical houses in a row. Flat straight empty paved road or "
-            f"ground strip across bottom ~28-30%. {FLAT_TIMES[tl]}. {NO_PEOPLE} "
+            f"with no repeated identical houses in a row. Flat straight empty {surface} "
+            f"across bottom ~28-30% — the ground surface must match the scene (a rice-field / "
+            f"plantation / village scene gets a dirt lane, a town street gets asphalt). "
+            f"{FLAT_TIMES[tl]}. {NO_PEOPLE} "
             f"NO vehicles, NO parked motorcycles."
         )
         jobs.append({
