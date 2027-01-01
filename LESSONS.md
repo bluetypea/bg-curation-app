@@ -689,3 +689,58 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   rejected 33, promoted 0 (1337 baris).** User tinggal kurasi di web
   (filter kind/theme/subtag sekarang terisi); yang di Meragukan
   adalah 66 kegagalan QC batch ini + 90 lama.
+
+## 20. Run 300 kedua (A+B ter-generate 194): permukaan pano cocok-adegan TERBUKTI, kontrakan-depan ternyata belum pernah ada, vista adalah masalah wording (1 Jan 2027)
+
+- **Instruksi user baru:** strip bawah pano harus cocok dengan suasana —
+  sawah/kebun/desa = jalan tanah/padang perkebunan, kota = aspal,
+  gang/kampung = paving/cor, pantai = pasir. Diimplementasikan sebagai
+  `pano_surface()` (pano_drama) + `pano_surface_v4()` (v4/v5) yang memilih
+  permukaan per tag, plus spec `kebun_karet_desa` diganti jadi
+  `kebun_sawit_desa`. **Hasil QC membuktikan:** sawit (#42 B-pano, tanah
+  padat di bawah barisan palem) lolos, warung_desa jalan tanah lolos,
+  sungai_kota hasil patch elevasi-samping lolos horizontal. Permukaan
+  yang salah-tidak-lagi-aspal-semua.
+- **Kontrakan dari depan TIDAK PERNAH ADA (0 baris kategori kontrakan):**
+  TERAS_DEPAN_RUMAH_KONTRAKAN hanya nama file anchor; hasil pakainya
+  cuma 2 gambar sample 28 Des (malam; satu rumah tunggal, satu kontrakan
+  3 pintu). Kontrakan hanya muncul sebagai anchor teras, koridor kos,
+  dan 2 spec pano yang terbaca seperti rumah biasa. **Fix:** v4 WAVE 6
+  baru — 12 spec kontrakan_depan 16:9 (3–4 petak dari depan, tiap unit
+  pintu 1-daun tak terhalangi + jendela + teras kecil, anchor kontrakan
+  asli), kategori baru `kontrakan` (tema Perumahan & Teras di
+  `bg_taxonomy` + backfill). Spec pano petak diperjelas sama. Batch 100
+  berikutnya didahulukan wave ini (24 percobaan).
+- **Komentar terbaru user yang dipatch sebelum generate lanjutan:**
+  (a) koridor kos approve *"lebih luas lagi, agar dapat 3–4 pintu"* —
+  patch 3 pintu renggang dengan panel lebar sudah jalan (B-koridor
+  4/4 lolos, 1 di-approve user); (b) teras *"atap maju di tengah tapi
+  pintu di samping = aneh"* → kalimat eksplisit pintu berdiri TEPAT DI
+  BAWAH atap teras yang maju; (c) ruang tamu *"ada yang menghalangi
+  tempat duduk"* → kursi wajib bersih total dari meja/penghalang
+  (1 gagal tertangkap QC: v5 A #8, meja kecil depan sofa); (d) perumahan
+  approve *"samping rumah selalu tembok tanpa vegetasi kecil"* → wajib
+  semak/rumput/pot di kedua sisi fasad.
+- **QC A+B (194 percobaan ter-generate): pano A 41/7, v4pano A 17/7,
+  v5 A 15/1, v5pano A 9/3, pano B 39/9, v5pano2 B 12/0, v4w2 B 21/3
+  (2 sudah di-approve user), v5w4 B 6/4 → 158 draft baru, 36 ragu.**
+  Pola gagal dominan tetap **vista wording**: spec berisi kata
+  road/lane/path/plaza sebagai subjek ("village road", "garden park:
+  walkway", "plaza leading...") selalu jadi jalur menyusut ke tengah —
+  termasuk pano_desa_* versi v4/v5 (10 dari 12 gagal vista!). Semua
+  spec itu **ditulis ulang** sebagai SIDE ELEVATION "dilihat dari
+  seberang jalan, deretan bangunan mengisi lebar, jalan hanya strip
+  tipis di bawah" (18 spec pano_drama + 4 v4 + 4 v5 + 3 taman v5w4)
+  sebelum Chunk C dan batch 100 jalan. Spec perumahan #1–#3 v4 tetap
+  selalu jadi dua rumah (gagal 3/3 lagi di B) — dipertahankan hanya
+  sebagai bahan QC, jangan diandalkan.
+- **Operasional:** sesi T4 mati 5× lagi selama run ini (bahkan ±20
+  menit); setup ulang ±5 menit tiap sesi. Generate sendiri 17–25
+  dtk/gambar dan stabil sampai sesi mati tanpa error (bukan OOM/RAM —
+  mati dari sisi server Google). Strategi upload-per-wave +
+  count-by-batch + resume tetap 100% aman, nol baris hilang
+  (total DB: draft 1263, ragu 190, approved 42, rejected 36).
+- **Sisa antrean saat catatan ini ditulis:** Chunk B v5-repeat (16) +
+  Chunk C (94) dari run 300 kedua, lalu batch 100 baru berisi
+  kontrakan wave-6 ×2 (24) + v4 w1 (24) + v4 w2 (24) + v5 w3 (16) +
+  pano w1 (12). Semua memakai spec yang sudah dipatch di atas.
