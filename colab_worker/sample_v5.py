@@ -141,7 +141,7 @@ def build_jobs(seed_base=950000, include_props=True):
         ("soft warm-cream plaster walls with subtle patina", "muted dusty-blue fabric 3-seat sofa", "RIGHT", "LEFT", "framed calm landscape print and wall clock", "pagi"),
         ("pale muted sage-grey rental walls", "warm tan-brown wooden-arm sofa with beige cushions", "LEFT", "RIGHT", "wall-mounted fan and simple framed village picture", "siang"),
         ("clean matte off-white family room walls with split AC high up", "soft charcoal-grey fabric 3-seat sofa", "RIGHT", "LEFT", "two small minimalist botanical wall prints", "sore"),
-        ("warm faded ochre-cream plaster walls", "classic wooden-and-rattan sofa with pale cream cushions beside a low glass-front wooden display cabinet (bufet pendek)", "LEFT", "RIGHT", "framed mountain print above cabinet and small wall calendar", "pagi"),
+        ("warm faded ochre-cream plaster walls", "classic wooden-and-rattan sofa with pale cream cushions (completely clear seat area, nothing in front of the seats)", "LEFT", "RIGHT", "framed mountain print and small wall calendar", "pagi"),
     ]
     for i, (wall, sofa, dside, wside, decor, tl) in enumerate(rt_specs):
         add(3, ANCH_RT[(i + 2) % len(ANCH_RT)], "ruang_tamu", tl, "normal", 1280, 720,
