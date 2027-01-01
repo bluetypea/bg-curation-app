@@ -744,3 +744,40 @@ mengatur isi scene; style diwariskan latent referensi pada 0.5 MP
   Chunk C (94) dari run 300 kedua, lalu batch 100 baru berisi
   kontrakan wave-6 ×2 (24) + v4 w1 (24) + v4 w2 (24) + v5 w3 (16) +
   pano w1 (12). Semua memakai spec yang sudah dipatch di atas.
+
+## 21. Run kedua SELESAI + batch 100 + cont-1: kontrakan-depan 36/36, pano hasil patch nyaris bersih; sesi T4 satu ini hidup 3 jam (1 Jan 2027)
+
+- **Run 300 kedua tuntas:** A 100 (41+17+15+9 draft, sisanya ragu
+  termasuk pano 41/7) + B 110 (pano 39/9, v5pano2 12/0, v4w2 21/3
+  termasuk 2 approve user, v5w4 6/4, v5r 15/1) + C 94 (pano 22/2,
+  v4pano 19/5, v4w2 20/4, v5pano 10/2, v5w4 9/1). Total run2:
+  **304 percobaan → 247 draft baru.**
+- **Batch 100 (`bg100r3_*`): 99 draft / 1 ragu.** Kontrakan wave-6
+  **24/24 lolos** — kategori `kontrakan` yang sebelumnya 0 baris
+  sekarang terisi dan terbaca jelas petak dari depan. Pano w1 hasil
+  patch **12/12 lolos** (termasuk kampung kayu + bambu yang sebelumnya
+  selalu vista).
+- **Cont-1 (106, seed baru, sesi yang sama): kontrakan 12/12,
+  pano34 22/2, v4w1 22/2, v5w4 8/2, v5pano 10/2, pano56 24/0.**
+  Bukti patch elevasi-samping bekerja menyeluruh: gang sempit, tepi
+  kali, lapangan, alun-alun, jembatan kali, sawah muda, taman
+  berundak, hutan jati, sawah menguning, masjid tepi sawah, kebun
+  kopi, tambak, taman v5w4 (0/3 vista → 3/3 lolos) — semuanya lolos
+  di run ini. Sisa gagal dominan: (a) `pano_desa_asri` v4/v5 tetap
+  vista di 3 run berturut meski sudah elevasi — kata "lane" di
+  deskripsi mengalahkan patch; kandidat buang dari rotasi; (b)
+  spec perumahan #1/#2 selalu dua rumah (gagal di semua run);
+  (c) teras v4 spec #8/#12 selalu pintu ganda; (d) sofa rotan +
+  kabinet sudah dihapus dari prompt (hasil: meja penghalang hilang
+  di v4w1, masih muncul samar di v5 satu kali).
+- **Permukaan pano cocok-adegan konsisten:** sawah/kebun/sawit/desa
+  selalu tanah padat, gang paving, kota aspal — tidak ada lagi
+  keluhan permukaan salah tema dari QC visual.
+- **Operasional:** satu sesi T4 kali ini hidup >3 jam dan
+  menyelesaikan 210 + 106 gambar tanpa mati — umur sesi memang
+  acak (kadang 20 menit, kadang 3 jam). Total DB sesudah cont-1:
+  draft 1529+, ragu 216, approved 42. User minta generate terus
+  jalan (CU banyak) → rantai kontinyu diluncurkan per sesi:
+  `bgcont_*` lalu `bgcont2_*`, pola: kontrakan + rotasi wave
+  terbaik dengan seed baru, QC + verdict per batch yang mendarat,
+  spec vista baru dipatch segera sebelum batch berikutnya jalan.
