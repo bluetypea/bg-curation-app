@@ -48,7 +48,7 @@ from sample_v2 import FastComfyClient, build_workflow_01  # noqa: E402
 from sample_v4_mass import (  # noqa: E402
     ANCH_OUT, ANCH_PANO, ANCH_RT, ANCH_TERAS,
     FLAT_TIMES, NO_PEOPLE, STYLE_FOLLOW, STYLE_PAIR_PROP,
-    upscale_batch_v4,
+    pano_surface_v4, upscale_batch_v4,
 )
 import worker_generate as wg  # noqa: E402
 
@@ -73,13 +73,13 @@ def build_jobs(seed_base=950000, include_props=True):
         ("pano_kota_ruko", "contemporary semi-urban Indonesian main street with asymmetric pastel 2-story ruko shophouses, neat paving sidewalk, slim streetlights, shade trees, overhead cables", "pagi"),
         ("pano_kota_minimarket", "modern Indonesian town avenue with low commercial buildings, blank convenience-store awnings (zero text), clean bank-style facade, roadside shade trees, tidy curb", "siang"),
         ("pano_kota_trotoar", "quiet Indonesian city neighborhood street with 2-story townhouses, coffee-shop storefront awning (blank sign), yellow-black curb, leafy angsana trees", "sore"),
-        ("pano_kota_halte", "straight flat Indonesian urban roadside featuring a minimalist blank bus shelter edge, modern plastered walls, bougainvillea shrubs, utility poles, wide sidewalk", "siang"),
+        ("pano_kota_halte", "straight flat Indonesian urban roadside seen from directly across the street: a continuous row of modest pastel houses side by side filling the whole width, mature shade trees between the houses, utility poles, bougainvillea shrubs at the house fronts, wide clean sidewalk", "siang"),
         ("pano_perum_minimalis", "modern Indonesian suburban cluster street with varied asymmetric 1-to-2-story minimalist homes (warm cream, light grey, sage, terracotta), flat modern roofs, ketapang trees, low open lawns", "siang"),
         ("pano_perum_tropis", "contemporary tropical Indonesian residential street with pitched clay-tile modern homes, pale neutral walls, slim palm trees, tidy sidewalk curb", "pagi"),
         ("pano_perum_townhouse", "modern Indonesian townhouse row with muted beige/charcoal/olive facades, tiny green front lawns, neat garden lamps, clean asphalt road", "sore"),
         ("pano_perum_asri", "spacious new Indonesian housing street lined with alternating 1-story modest modern houses, low grass verges, young shade trees spaced unevenly", "pagi"),
         ("pano_desa_asri", "lush modern-day Indonesian village road with varied modest homes (terracotta clay tiles and partial zinc overhangs), faded cream/ochre/sage walls, banana and mango trees, concrete drain ditch, utility poles", "pagi"),
-        ("pano_desa_sawah", "peaceful Indonesian rural-edge road: scattered modest kampung homes with glimpses of bright green rice paddies (sawah) between houses, palm and banana trees, simple village utility poles", "siang"),
+        ("pano_desa_sawah", "peaceful Indonesian rural-edge packed-earth dirt lane between rice paddies: scattered modest kampung homes with glimpses of bright green rice paddies (sawah) between houses, palm and banana trees, simple village utility poles", "siang"),
         ("pano_desa_sore", "Indonesian village lane with humble plastered houses, terracotta roofs, mossy low brick walls, lush tropical foliage, sagging overhead power lines", "sore"),
         ("pano_desa_bukit", "Indonesian countryside roadside with neat modest village houses, corrugated roofs mixed with clay tiles, faint green distant hills beyond rooftops, lush mango trees", "pagi"),
     ]
@@ -87,8 +87,9 @@ def build_jobs(seed_base=950000, include_props=True):
         add(1, ANCH_PANO[i % len(ANCH_PANO)], "jalan_panjang", tl, "pano", 1920, 768,
             f"{STYLE_FOLLOW}Ultra-wide 2.5:1 straight-on eye-level horizontal side-view strip "
             f"of an asymmetric {desc}. One continuous level horizon across the entire width, "
-            f"sharp consistent detail left to right. Flat straight empty paved road across "
-            f"bottom ~28-30%. {FLAT_TIMES[tl]}. {NO_PEOPLE} NO vehicles, NO parked motorcycles.",
+            f"sharp consistent detail left to right. Flat straight empty "
+            f"{pano_surface_v4(tag)} across bottom ~28-30% — ground matching the scene. "
+            f"{FLAT_TIMES[tl]}. {NO_PEOPLE} NO vehicles, NO parked motorcycles.",
             pair_key=tag)
 
     # ==================================================================
@@ -112,8 +113,9 @@ def build_jobs(seed_base=950000, include_props=True):
         add(2, ANCH_PANO[(i + 2) % len(ANCH_PANO)], "jalan_panjang", tl, "pano", 1920, 768,
             f"{STYLE_FOLLOW}Ultra-wide 2.5:1 straight-on eye-level horizontal side-view strip "
             f"of an asymmetric {desc}. One continuous level horizon across the entire width, "
-            f"sharp consistent detail left to right. Flat straight empty paved road/path across "
-            f"bottom ~28-30%. {FLAT_TIMES[tl]}. {NO_PEOPLE} NO vehicles, NO parked motorcycles.",
+            f"sharp consistent detail left to right. Flat straight empty "
+            f"{pano_surface_v4(tag)} across bottom ~28-30% — ground matching the scene. "
+            f"{FLAT_TIMES[tl]}. {NO_PEOPLE} NO vehicles, NO parked motorcycles.",
             pair_key=tag)
 
     # ==================================================================
@@ -147,7 +149,9 @@ def build_jobs(seed_base=950000, include_props=True):
             f"(thin ceiling ~12% top, baseboard LOW ~79%, ~21% completely empty flat 40x40 off-white "
             f"ceramic tile floor bottom). {wall}. Pushed flat against the back wall sits a {sofa} "
             f"facing straight forward toward camera (clean bare walls beside armrests, zero floor "
-            f"lamps). On the {dside} stands one large brown wooden panel entry door (~52% height, "
+            f"lamps; seat cushions and the floor directly in front of every seat COMPLETELY "
+            f"CLEAR — no coffee table, tray, plant or cabinet overlapping the sofa seats). "
+            f"On the {dside} stands one large brown wooden panel entry door (~52% height, "
             f"light switch beside it). Modest curtained window on far {wside} wall edge. Decor: "
             f"{decor}. Wide open empty foreground floor. {FLAT_TIMES[tl]}. {NO_PEOPLE}")
 
@@ -162,7 +166,10 @@ def build_jobs(seed_base=950000, include_props=True):
             f"{STYLE_FOLLOW}Medium-tight straight-on eye-level front view of a unique Indonesian "
             f"house terrace (open yard, no front fence): {wall}, {roof}, low tiled veranda raised "
             f"one concrete step above empty ground. On the {dside} stands one large clearly framed "
-            f"brown wooden single-leaf entry door (~50% height). The {oside} side has only {other}. "
+            f"brown wooden single-leaf entry door (~50% height) standing DIRECTLY UNDER the "
+            f"projecting porch roof/awning so the cover shades the doorway (never a detached "
+            f"central canopy over empty wall with the door uncovered off to the side). "
+            f"The {oside} side has only {other}. "
             f"Spacious OPEN surroundings: wide yard with glimpses of neighboring rooftops and leafy "
             f"green trees at the far left and right edges (never a narrow yard squeezed shut between "
             f"tall blank side walls). Flat empty walkway ground across bottom ~24%. {FLAT_TIMES[tl]}. {NO_PEOPLE}")
@@ -207,8 +214,8 @@ def build_jobs(seed_base=950000, include_props=True):
             f"{FLAT_TIMES[tl]}. {NO_PEOPLE}")
 
     belakang_specs = [
-        ("solid weathered plain concrete-and-brick backyard garden boundary wall (completely blank solid masonry — zero house windows, zero porch roof), simple clothesline wire tied across upper wall, low outdoor water faucet with blue plastic bucket near corner, lush banana tree peeking over wall top", "pagi"),
-        ("small enclosed backyard corner enclosed by one uninterrupted solid mossy grey plastered masonry wall running across the entire background (completely blank solid wall surface), hanging empty clotheslines, stacked clay flowerpots and small papaya/mango foliage rising above the wall edge", "siang"),
+        ("weathered cream back-house wall with one simple wooden back door on the left and a shuttered window, corrugated zinc eave above, outdoor water faucet with a blue plastic bucket beside the door, banana plant and potted herbs along the wall base, packed-earth yard floor", "pagi"),
+        ("mossy grey-green plastered backyard wall with a small wooden side door in the middle, stacked terracotta flowerpots with leafy plants beside the door, a mango tree leaning over the wall from the far corner, empty concrete laundry area floor", "siang"),
     ]
     for i, (desc, tl) in enumerate(belakang_specs):
         add(4, ANCH_TERAS[(i + 5) % len(ANCH_TERAS)], "halaman_belakang", tl, "normal", 1280, 720,
